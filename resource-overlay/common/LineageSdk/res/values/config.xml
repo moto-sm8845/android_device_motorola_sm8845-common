@@ -9,4 +9,7 @@
 
     <!-- Whether the device supports wireless charging or not -->
     <bool name="config_deviceSupportsWirelessCharging">true</bool>
+
+    <integer name="config_deviceHardwareKeys">72</integer>
+    <integer name="config_deviceHardwareWakeKeys">72</integer>
 </resources>
