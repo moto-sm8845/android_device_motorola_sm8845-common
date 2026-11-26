@@ -95,19 +95,19 @@ caps: SYS_ADMIN SYS_NICE WAKE_ALARM
 mode: 0755
 user: AID_VENDOR_THALES_STRONGBOX
 group: AID_SYSTEM
-caps: SYS_ADMIN SYS_NICE
+caps: SYS_ADMIN SYS_NICE WAKE_ALARM
 
 [vendor/bin/hw/android.hardware.weaver-service.thales]
 mode: 0755
 user: AID_VENDOR_THALES_WEAVER
 group: AID_SYSTEM
-caps: SYS_ADMIN SYS_NICE
+caps: SYS_ADMIN SYS_NICE WAKE_ALARM
 
 [vendor/bin/hw/android.hardware.authsecret-service.thales-qti]
 mode: 0755
 user: AID_VENDOR_THALES_AUTHSECRET
 group: AID_SYSTEM
-caps: SYS_ADMIN SYS_NICE
+caps: SYS_ADMIN SYS_NICE WAKE_ALARM
 
 [vendor/bin/wcnss_filter]
 mode: 0755
@@ -121,25 +121,13 @@ user: AID_BLUETOOTH
 group: AID_BLUETOOTH
 caps: BLOCK_SUSPEND
 
-[vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti]
+[vendor/bin/hw/android.hardware.bluetooth@aidl-service-qti]
 mode: 0755
 user: AID_BLUETOOTH
 group: AID_BLUETOOTH
 caps: BLOCK_SUSPEND NET_ADMIN
 
-[system/vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti]
-mode: 0755
-user: AID_SYSTEM
-group: AID_SYSTEM
-caps: BLOCK_SUSPEND NET_ADMIN
-
-[vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti-lazy]
-mode: 0755
-user: AID_BLUETOOTH
-group: AID_BLUETOOTH
-caps: BLOCK_SUSPEND NET_ADMIN
-
-[system/vendor/bin/hw/android.hardware.bluetooth@1.0-service-qti-lazy]
+[system/vendor/bin/hw/android.hardware.bluetooth@aidl-service-qti]
 mode: 0755
 user: AID_SYSTEM
 group: AID_SYSTEM
@@ -150,6 +138,12 @@ mode: 0755
 user: AID_BLUETOOTH
 group: AID_BLUETOOTH
 caps: NET_BIND_SERVICE
+
+[vendor/bin/hw/android.hardware.nfc-service-st]
+mode: 0755
+user: AID_NFC
+group: AID_NFC
+caps: 0
 
 [vendor/bin/pm-service]
 mode: 0755
@@ -276,12 +270,6 @@ mode: 0755
 user:  AID_GPS
 group: AID_GPS
 caps: 0
-
-[vendor/bin/sensors.qti]
-mode: 0755
-user: AID_SYSTEM
-group: AID_SYSTEM
-caps: NET_BIND_SERVICE
 
 [firmware/]
 mode: 0771
