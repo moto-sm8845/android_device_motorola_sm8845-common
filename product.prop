@@ -4,6 +4,7 @@ audio.sys.mute.latency.factor=2
 audio.sys.noisy.broadcast.delay=500
 audio.sys.offload.pstimeout.secs=3
 audio.sys.routing.latency=0
+ro.audio.ihaladaptervendorextension_enabled=true
 ro.audio.monitorWindowRotation=true
 ro.audio.relative_volume=true
 
@@ -28,11 +29,19 @@ masterclear.allow_retain_esim_profiles_after_fdr=true
 # IMS
 ro.qcom.ims.use_moto_vt_ext=true
 
+# Location / QCC
+persist.vendor.sys.location.xtra.native_download=false
+
 # Media
 media.stagefright.audio.deep=false
 
 # Motorola
 ro.mot.build.customerid=global
+
+# RKP
+remote_provisioning.enable_rkpd=true
+remote_provisioning.hostname=remoteprovisioning.googleapis.com
+remote_provisioning.tee.rkp_only=1
 
 # System server
 arm64.memtag.process.system_server=off
