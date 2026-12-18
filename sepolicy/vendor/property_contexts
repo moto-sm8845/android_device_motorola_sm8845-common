@@ -1,0 +1,25 @@
+# Goodix THP touch properties
+persist.vendor.touch.    u:object_r:vendor_mot_touchscreen_prop:s0
+ro.vendor.touch.         u:object_r:vendor_mot_touchscreen_prop:s0
+
+# Display panel status
+persist.vendor.display.panel.hardware_status      u:object_r:vendor_mot_display_panel_status_prop:s0
+persist.vendor.display.panel.cli_hardware_status  u:object_r:vendor_mot_display_panel_status_prop:s0
+
+# Motorola paramfile
+persist.vendor.paramfile.                         u:object_r:vendor_mot_paramfile_prop:s0
+ro.vendor.paramfile.                              u:object_r:vendor_mot_paramfile_prop:s0
+
+# Tetras face unlock
+vendor.faceauth.                                  u:object_r:vendor_tetras_prop:s0
+vendor.tetras.debug.dump_data                     u:object_r:vendor_tetras_prop:s0
+
+# Motorola camera
+persist.vendor.camera.expose.aux                  u:object_r:vendor_mot_camera_aux_prop:s0
+persist.vendor.camera.physical.num                u:object_r:vendor_mot_camera_aux_prop:s0
+vendor.camera.aux.packagelist2                    u:object_r:vendor_mot_camera_aux_prop:s0
+vendor.camera.aux.logicalCamPackagelist           u:object_r:vendor_mot_camera_aux_prop:s0
+vendor.camera.mot.                                u:object_r:vendor_mot_camera_aux_prop:s0
+
+# Motorola audio
+persist.vendor.mot_audio.                         u:object_r:vendor_mot_audio_prop:s0

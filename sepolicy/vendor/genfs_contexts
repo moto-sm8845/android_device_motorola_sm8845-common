@@ -1,0 +1,20 @@
+genfscon sysfs /devices/platform/soc/soc:pmic-glink/soc:pmic-glink:battery-charger/tx_mode u:object_r:vendor_sysfs_wlc:s0
+
+# Display panel
+genfscon sysfs /devices/platform/soc/9800000.qcom,mdss_mdp/drm/card0/card0-DSI-1/dpms u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/9800000.qcom,mdss_mdp/drm/card0/card0-DSI-1/panelDC u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/9800000.qcom,mdss_mdp/drm/card0/card0-DSI-1/panelName u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/9800000.qcom,mdss_mdp/drm/card0/card0-DSI-1/panelHwStatus u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/9800000.qcom,mdss_mdp/drm/card0/card0-DSI-2/panelDC u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/9800000.qcom,mdss_mdp/drm/card0/card0-DSI-2/panelName u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/9800000.qcom,mdss_mdp/drm/card0/card0-DSI-2/panelHwStatus u:object_r:vendor_sysfs_graphics:s0
+
+# Devicetree chosen node (panel name)
+genfscon sysfs /firmware/devicetree/base/chosen u:object_r:sysfs_dt_chosen:s0
+
+# Wakeup sources (SM8845 / Alor)
+genfscon sysfs /devices/platform/soc/6800000.remoteproc-adsp/remoteproc/remoteproc1/6800000.remoteproc-adsp:glink-edge/6800000.remoteproc-adsp:glink-edge.adsp_apps.-1.-1/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a80000.i2c/i2c-0/0-0008/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/ac0000.qcom,qupv3_1_geni_se/a90000.spi/spi_master/spi4/spi4.0/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:pmic-glink-log/soc:pmic-glink-log:qcom,bm_adsp_ulog/wakeup u:object_r:sysfs_wakeup:s0
+genfscon sysfs /devices/platform/soc/soc:pmic-glink/soc:pmic-glink:mmi,qti-glink-charger/wakeup u:object_r:sysfs_wakeup:s0
