@@ -1,0 +1,2 @@
+allow vendor_mmi_boot vendor_shell_exec:file rx_file_perms;
+allow vendor_mmi_boot proc_cmdline:file r_file_perms;

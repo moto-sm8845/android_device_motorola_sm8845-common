@@ -1,0 +1,4 @@
+allow vendor_rmt_storage mnt_vendor_file:dir search;
+allow vendor_rmt_storage mnt_vendor_file:lnk_file read;
+allow vendor_rmt_storage vendor_persist_rfs_file:dir search;
+allow vendor_rmt_storage vendor_persist_rfs_file:file rw_file_perms;
