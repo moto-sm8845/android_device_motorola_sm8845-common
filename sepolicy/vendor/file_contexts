@@ -1,2 +1,16 @@
 # Fingerprint
-/(vendor|system/vendor)/bin/hw/android\.hardware\.biometrics\.fingerprint@2\.3-service\.moto_sm8550_fod   u:object_r:hal_fingerprint_default_exec:s0
+# Handled by the Motorola AIDL fingerprint HAL in vendor.
+
+# Display Panel
+/(vendor|system/vendor)/bin/hw/com\.motorola\.hardware\.display\.panel-service u:object_r:hal_motorola_display_panel_default_exec:s0
+
+# MMI
+/(vendor|system/vendor)/bin/init\.mmi\.cap\.sh                         u:object_r:vendor_mmi_cap_sh_exec:s0
+
+# Goodix THP
+/(vendor|system/vendor)/bin/odm_tsc                          u:object_r:odm_tsc_exec:s0
+/data/vendor/touchscreen(/.*)?                               u:object_r:vendor_touch_data_file:s0
+/dev/thp                                                     u:object_r:thp_device:s0
+/dev/thp1                                                    u:object_r:thp_device:s0
+/dev/input_agent                                             u:object_r:thp_device:s0
+/dev/input_agent1                                            u:object_r:thp_device:s0
