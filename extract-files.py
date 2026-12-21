@@ -51,8 +51,6 @@ lib_fixups: lib_fixups_user_type = {
 }
 
 blob_fixups: blob_fixups_user_type = {
-    'system_ext/lib64/libwfdservice.so': blob_fixup()
-        .replace_needed('android.media.audio.common.types-V5-cpp.so', 'android.media.audio.common.types-V4-cpp.so'),
     # Built against audio.core-V3, which reexports audio.common-V4; the in-tree
     # QTI audio HAL builds audio.core-V4 (audio.common-V5), and two versions of
     # audio.common cannot meet in one module.
@@ -90,6 +88,11 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .add_needed('libcodec2_shim.so')
         .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
+    # The stock blob carries the generic runtime's soname, but the QNN build
+    # links it by the _qnn name; without this the fix lives only in the vendor
+    # checkout and a re-extract reverts it.
+    'vendor/lib64/libhta_hexagon_runtime_qnn.so': blob_fixup()
+        .fix_soname(),
     'vendor/lib64/sensors.moto.so': blob_fixup()
         .add_needed('libbase_shim.so'),
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
