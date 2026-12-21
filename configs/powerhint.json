@@ -1,54 +1,11 @@
 {
   "Nodes": [
     {
-      "Name": "CPULittleClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_max_freq",
+      "Name": "CPUGoldClusterMaxFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
       "Values": [
         "9999999",
-        "1344000",
-        "1555200",
-        "1670400",
-        "1785600"
-      ],
-      "DefaultIndex": 0,
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPULittleClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpu0/cpufreq/scaling_min_freq",
-      "Values": [
-        "9999999",
-        "1555200",
-        "1459200",
-        "1017600",
-        "672000"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPULittleClusterUpRateLimit",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us",
-      "Values": [
-        "2000",
-        "500"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPULittleClusterDownRateLimit",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us",
-      "Values": [
-        "2000",
-        "20000"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "CPUBigClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpu3/cpufreq/scaling_max_freq",
-      "Values": [
-        "9999999",
-        "1651200",
+        "1785600",
         "2054400",
         "2323200",
         "2592000"
@@ -57,8 +14,8 @@
       "ResetOnInit": true
     },
     {
-      "Name": "CPUBigClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpu3/cpufreq/scaling_min_freq",
+      "Name": "CPUGoldClusterMinFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_min_freq",
       "Values": [
         "9999999",
         "1651200",
@@ -69,8 +26,8 @@
       "ResetOnInit": true
     },
     {
-      "Name": "CPUBigClusterUpRateLimit",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy3/walt/up_rate_limit_us",
+      "Name": "CPUGoldClusterUpRateLimit",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/walt/up_rate_limit_us",
       "Values": [
         "2000",
         "500"
@@ -78,8 +35,8 @@
       "ResetOnInit": true
     },
     {
-      "Name": "CPUBigClusterDownRateLimit",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy3/walt/down_rate_limit_us",
+      "Name": "CPUGoldClusterDownRateLimit",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy0/walt/down_rate_limit_us",
       "Values": [
         "2000",
         "10000"
@@ -87,8 +44,8 @@
       "ResetOnInit": true
     },
     {
-      "Name": "CPUBigPlusClusterMaxFreq",
-      "Path": "/sys/devices/system/cpu/cpu7/cpufreq/scaling_max_freq",
+      "Name": "CPUPrimeClusterMaxFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq",
       "Values": [
         "9999999",
         "1708800",
@@ -100,8 +57,8 @@
       "ResetOnInit": true
     },
     {
-      "Name": "CPUBigPlusClusterMinFreq",
-      "Path": "/sys/devices/system/cpu/cpu7/cpufreq/scaling_min_freq",
+      "Name": "CPUPrimeClusterMinFreq",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq",
       "Values": [
         "9999999",
         "1708800",
@@ -112,8 +69,8 @@
       "ResetOnInit": true
     },
     {
-      "Name": "CPUBigPlusClusterUpRateLimit",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy7/walt/up_rate_limit_us",
+      "Name": "CPUPrimeClusterUpRateLimit",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy6/walt/up_rate_limit_us",
       "Values": [
         "2000",
         "500"
@@ -121,8 +78,8 @@
       "ResetOnInit": true
     },
     {
-      "Name": "CPUBigPlusClusterDownRateLimit",
-      "Path": "/sys/devices/system/cpu/cpufreq/policy7/walt/down_rate_limit_us",
+      "Name": "CPUPrimeClusterDownRateLimit",
+      "Path": "/sys/devices/system/cpu/cpufreq/policy6/walt/down_rate_limit_us",
       "Values": [
         "2000",
         "5000"
@@ -174,7 +131,7 @@
       "Path": "/proc/sys/walt/sched_busy_hysteresis_enable_cpus",
       "Values": [
         "255",
-        "15",
+        "63",
         "0"
       ],
       "ResetOnInit": true
@@ -210,9 +167,9 @@
       "Name": "GPUMaxFreq",
       "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/max_freq",
       "Values": [
-        "680000000",
-        "615000000",
-        "550000000"
+        "1300000000",
+        "1150000000",
+        "975000000"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -221,8 +178,8 @@
       "Name": "GPUMinFreq",
       "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq",
       "Values": [
-        "550000000",
-        "401000000",
+        "975000000",
+        "680000000",
         "220000000"
       ],
       "ResetOnInit": true
@@ -256,7 +213,7 @@
     },
     {
       "Name": "CPUBWHystTriggerCount",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hyst_trigger_count",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/31091000.qcom,bwmon-ddr/hyst_trigger_count",
       "Values": [
         "0",
         "3"
@@ -265,7 +222,7 @@
     },
     {
       "Name": "CPUBWHistMemory",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hist_memory",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/31091000.qcom,bwmon-ddr/hist_memory",
       "Values": [
         "0",
         "20"
@@ -274,7 +231,7 @@
     },
     {
       "Name": "CPUBWHystLength",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/24091000.qcom,bwmon-ddr/hyst_length",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/DDR/31091000.qcom,bwmon-ddr/hyst_length",
       "Values": [
         "0",
         "10"
@@ -292,8 +249,8 @@
       "ResetOnInit": true
     },
     {
-      "Name": "LLCCBWHystTriggerCount",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/240b6400.qcom,bwmon-llcc/hyst_trigger_count",
+      "Name": "LLCCGoldBWHystTriggerCount",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3300.qcom,bwmon-llcc-gold/hyst_trigger_count",
       "Values": [
         "0",
         "3"
@@ -301,8 +258,8 @@
       "ResetOnInit": true
     },
     {
-      "Name": "LLCCBWHistMemory",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/240b6400.qcom,bwmon-llcc/hist_memory",
+      "Name": "LLCCGoldBWHistMemory",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3300.qcom,bwmon-llcc-gold/hist_memory",
       "Values": [
         "0",
         "20"
@@ -310,8 +267,35 @@
       "ResetOnInit": true
     },
     {
-      "Name": "LLCCBWHystLength",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/240b6400.qcom,bwmon-llcc/hyst_length",
+      "Name": "LLCCGoldBWHystLength",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3300.qcom,bwmon-llcc-gold/hyst_length",
+      "Values": [
+        "0",
+        "10"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "LLCCPrimeBWHystTriggerCount",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7300.qcom,bwmon-llcc-prime/hyst_trigger_count",
+      "Values": [
+        "0",
+        "3"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "LLCCPrimeBWHistMemory",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7300.qcom,bwmon-llcc-prime/hist_memory",
+      "Values": [
+        "0",
+        "20"
+      ],
+      "ResetOnInit": true
+    },
+    {
+      "Name": "LLCCPrimeBWHystLength",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7300.qcom,bwmon-llcc-prime/hyst_length",
       "Values": [
         "0",
         "10"
@@ -366,19 +350,13 @@
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",
-      "Node": "CPULittleClusterMaxFreq",
+      "Node": "CPUGoldClusterMaxFreq",
       "Duration": 0,
-      "Value": "1555200"
+      "Value": "1785600"
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",
-      "Node": "CPUBigClusterMaxFreq",
-      "Duration": 0,
-      "Value": "1651200"
-    },
-    {
-      "PowerHint": "SUSTAINED_PERFORMANCE",
-      "Node": "CPUBigPlusClusterMaxFreq",
+      "Node": "CPUPrimeClusterMaxFreq",
       "Duration": 0,
       "Value": "1708800"
     },
@@ -386,7 +364,7 @@
       "PowerHint": "SUSTAINED_PERFORMANCE",
       "Node": "GPUMaxFreq",
       "Duration": 0,
-      "Value": "680000000"
+      "Value": "975000000"
     },
     {
       "PowerHint": "INTERACTION",
@@ -456,19 +434,37 @@
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "LLCCBWHystTriggerCount",
+      "Node": "LLCCGoldBWHystTriggerCount",
       "Duration": 0,
       "Value": "0"
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "LLCCBWHystLength",
+      "Node": "LLCCGoldBWHystLength",
       "Duration": 0,
       "Value": "0"
     },
     {
       "PowerHint": "INTERACTION",
-      "Node": "LLCCBWHistMemory",
+      "Node": "LLCCGoldBWHistMemory",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "LLCCPrimeBWHystTriggerCount",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "LLCCPrimeBWHystLength",
+      "Duration": 0,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "INTERACTION",
+      "Node": "LLCCPrimeBWHistMemory",
       "Duration": 0,
       "Value": "0"
     },
@@ -480,37 +476,25 @@
     },
     {
       "PowerHint": "INTERACTIVE",
-      "Node": "CPULittleClusterUpRateLimit",
+      "Node": "CPUGoldClusterUpRateLimit",
       "Duration": 0,
       "Value": "500"
     },
     {
       "PowerHint": "INTERACTIVE",
-      "Node": "CPULittleClusterDownRateLimit",
-      "Duration": 0,
-      "Value": "20000"
-    },
-    {
-      "PowerHint": "INTERACTIVE",
-      "Node": "CPUBigClusterUpRateLimit",
-      "Duration": 0,
-      "Value": "500"
-    },
-    {
-      "PowerHint": "INTERACTIVE",
-      "Node": "CPUBigClusterDownRateLimit",
+      "Node": "CPUGoldClusterDownRateLimit",
       "Duration": 0,
       "Value": "10000"
     },
     {
       "PowerHint": "INTERACTIVE",
-      "Node": "CPUBigPlusClusterUpRateLimit",
+      "Node": "CPUPrimeClusterUpRateLimit",
       "Duration": 0,
       "Value": "500"
     },
     {
       "PowerHint": "INTERACTIVE",
-      "Node": "CPUBigPlusClusterDownRateLimit",
+      "Node": "CPUPrimeClusterDownRateLimit",
       "Duration": 0,
       "Value": "5000"
     },
@@ -524,23 +508,17 @@
       "PowerHint": "INTERACTIVE",
       "Node": "SchedBusyHystEnableCPUs",
       "Duration": 0,
-      "Value": "15"
+      "Value": "63"
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "CPUBigPlusClusterMinFreq",
+      "Node": "CPUPrimeClusterMinFreq",
       "Duration": 3000,
       "Value": "9999999"
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "CPUBigClusterMinFreq",
-      "Duration": 3000,
-      "Value": "9999999"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "CPULittleClusterMinFreq",
+      "Node": "CPUGoldClusterMinFreq",
       "Duration": 3000,
       "Value": "9999999"
     },
@@ -582,19 +560,37 @@
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "LLCCBWHystTriggerCount",
+      "Node": "LLCCGoldBWHystTriggerCount",
       "Duration": 3000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "LLCCBWHystLength",
+      "Node": "LLCCGoldBWHystLength",
       "Duration": 3000,
       "Value": "0"
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "LLCCBWHistMemory",
+      "Node": "LLCCGoldBWHistMemory",
+      "Duration": 3000,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "LLCCPrimeBWHystTriggerCount",
+      "Duration": 3000,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "LLCCPrimeBWHystLength",
+      "Duration": 3000,
+      "Value": "0"
+    },
+    {
+      "PowerHint": "LAUNCH",
+      "Node": "LLCCPrimeBWHistMemory",
       "Duration": 3000,
       "Value": "0"
     },
@@ -638,25 +634,25 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "550000000"
+      "Value": "680000000"
     },
     {
       "PowerHint": "Flipendo",
-      "Node": "CPULittleClusterMaxFreq",
+      "Node": "CPUGoldClusterMaxFreq",
       "Duration": 0,
-      "Value": "1555200"
+      "Value": "1785600"
     },
     {
       "PowerHint": "Flipendo",
-      "Node": "CPUBigClusterMaxFreq",
-      "Duration": 0,
-      "Value": "1651200"
-    },
-    {
-      "PowerHint": "Flipendo",
-      "Node": "CPUBigPlusClusterMaxFreq",
+      "Node": "CPUPrimeClusterMaxFreq",
       "Duration": 0,
       "Value": "1708800"
+    },
+    {
+      "PowerHint": "Flipendo",
+      "Node": "GPUMaxFreq",
+      "Duration": 0,
+      "Value": "975000000"
     }
   ]
 }
