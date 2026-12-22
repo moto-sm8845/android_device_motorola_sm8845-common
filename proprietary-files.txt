@@ -163,6 +163,7 @@ vendor/lib64/libsysmon_cdsp_skel.so
 
 # Charger
 vendor/etc/charger_fstab.qcom
+vendor/firmware/cps4059.bin
 
 # CNE
 system_ext/lib64/vendor.qti.data.factory@2.0.so
