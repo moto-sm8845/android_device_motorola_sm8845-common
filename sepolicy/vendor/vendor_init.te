@@ -1,0 +1,2 @@
+set_prop(vendor_init, vendor_mot_touchscreen_prop)
+set_prop(vendor_init_touch, vendor_mot_touchscreen_prop)
