@@ -20,6 +20,11 @@
         <fqname>IRadioNetwork/slot1</fqname>
     </hal>
     <hal format="aidl" override="true">
+        <name>android.hardware.radio.sap</name>
+        <version>1</version>
+        <fqname>ISap/slot1</fqname>
+    </hal>
+    <hal format="aidl" override="true">
         <name>android.hardware.radio.sim</name>
         <version>4</version>
         <fqname>IRadioSim/slot1</fqname>

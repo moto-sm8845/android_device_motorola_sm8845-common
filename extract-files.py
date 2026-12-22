@@ -98,14 +98,35 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(
             r'\nservice vendor\.msm_irqbalance [^\n]*\n(?:[ \t]+[^\n]*\n)*',
             '\n',
-        ),
+        )
+        .regex_replace(r'\non property:vendor\.pasr\.enabled=false\n[ \t]+stop pasr-hal\n', '\n'),
 
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .add_line_if_missing('sensors.moto_ext.so'),
     'vendor/etc/seccomp_policy/qwesd@2.0.policy': blob_fixup()
         .add_line_if_missing('pipe2: 1'),
     'vendor/etc/public.libraries.txt': blob_fixup()
-        .regex_replace('libqti-perfd-client.so\n', ''),
+        .regex_replace('libqti-perfd-client.so\n', '')
+        .regex_replace(
+            r'(?:libiqi_bridge|libportrait_repair_qnn|libarc\.ion|libarcsoft_turbo_hdr_raw|libarcsoft_turbo_hdr_raw_portrait|libarcsoft_turbo_fusion_raw_super_night|libarcsoft_turbo_fusion_raw_portrait_super_night|libarcsoft_tf_sr|libarcsoft_turbo_motion_capture_raw|libarcsoft_stellartrack|libarcsoft_tf_portrait_distortion_correction|libhyperzoom\.arcsoft|libarcsoft_dualcam_refocus_image|libarcsoft_dualcam_refocus_preview|libarcsoft_dualcam_refocus_image_8845|libarcsoft_dualcam_refocus_preview_8845|libenginepostproc\.moto)\.so\n',
+            '',
+        ),
+    # Android 17 has no cgroup v1 cpuset; use a task profile instead.
+    (
+        'vendor/etc/init/vendor.qti.media.c2@1.0-service.rc',
+        'vendor/etc/init/vendor.qti.media.c2audio@1.0-service.rc',
+    ): blob_fixup()
+        .regex_replace(r'writepid /dev/cpuset/foreground/tasks', 'task_profiles ProcessCapacityHigh'),
+    # Only the 64-bit wfdservice binary is shipped.
+    'system_ext/etc/init/wfdservice.rc': blob_fixup()
+        .regex_replace(
+            r'\nservice wfdservice /system_ext/bin/wfdservice\n(?:[ \t]+[^\n]*\n)*',
+            '\n',
+        )
+        .regex_replace(r'\non property:vendor\.wfdservice=(?:enable|disable)\n[ \t]+(?:start|stop) wfdservice\n', '\n'),
+    # No vendor.tzlogd-dump service exists.
+    'vendor/etc/init/android.hardware.secure_element-service.qti.rc': blob_fixup()
+        .regex_replace(r'\non property:ro\.product\.is_production=false && property:persist\.vendor\.ese\.mute=\*\n[ \t]+start vendor\.tzlogd-dump\n', '\n'),
     'vendor/bin/hw/motorola.hardware.sensorext-service': blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
     # libgralloctypes (in-tree) builds graphics.common-V7.

@@ -5,10 +5,10 @@
       "Path": "/sys/devices/system/cpu/cpufreq/policy0/scaling_max_freq",
       "Values": [
         "9999999",
-        "1785600",
-        "2054400",
-        "2323200",
-        "2592000"
+        "1747200",
+        "2016000",
+        "2361600",
+        "2611200"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -48,10 +48,10 @@
       "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_max_freq",
       "Values": [
         "9999999",
-        "1708800",
+        "1651200",
         "2227200",
-        "2726400",
-        "2956800"
+        "2688000",
+        "2995200"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
@@ -307,18 +307,8 @@
       "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/boost_freq",
       "Values": [
         "1066000",
-        "600000",
-        "300000"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "L3MinFreq",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/L3/boost_freq",
-      "Values": [
-        "1804800",
-        "1056000",
-        "307200"
+        "605600",
+        "282000"
       ],
       "ResetOnInit": true
     },
@@ -352,13 +342,13 @@
       "PowerHint": "SUSTAINED_PERFORMANCE",
       "Node": "CPUGoldClusterMaxFreq",
       "Duration": 0,
-      "Value": "1785600"
+      "Value": "1747200"
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",
       "Node": "CPUPrimeClusterMaxFreq",
       "Duration": 0,
-      "Value": "1708800"
+      "Value": "1651200"
     },
     {
       "PowerHint": "SUSTAINED_PERFORMANCE",
@@ -472,7 +462,7 @@
       "PowerHint": "INTERACTION",
       "Node": "LLCCBWMinFreq",
       "Duration": 0,
-      "Value": "600000"
+      "Value": "605600"
     },
     {
       "PowerHint": "INTERACTIVE",
@@ -602,12 +592,6 @@
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "L3MinFreq",
-      "Duration": 3000,
-      "Value": "1804800"
-    },
-    {
-      "PowerHint": "LAUNCH",
       "Node": "GPUForceClkOn",
       "Duration": 3000,
       "Value": "1"
@@ -640,13 +624,13 @@
       "PowerHint": "Flipendo",
       "Node": "CPUGoldClusterMaxFreq",
       "Duration": 0,
-      "Value": "1785600"
+      "Value": "1747200"
     },
     {
       "PowerHint": "Flipendo",
       "Node": "CPUPrimeClusterMaxFreq",
       "Duration": 0,
-      "Value": "1708800"
+      "Value": "1651200"
     },
     {
       "PowerHint": "Flipendo",
