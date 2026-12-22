@@ -1,7 +1,6 @@
 adsp_loader_dlkm.ko
 adsp_sleepmon.ko
 altmode-glink.ko
-anc_fps_mmi.ko
 audio_pkt_dlkm.ko
 audio_prm_dlkm.ko
 audpkt_ion_dlkm.ko
@@ -68,7 +67,6 @@ gh_tlmm_vm_mem_access.ko
 glink_pkt.ko
 glink_probe.ko
 goodix_brl_thp.ko
-goodix_fod_mmi.ko
 governor_gpubw_mon.ko
 governor_msm_adreno_ro.ko
 governor_msm_adreno_tz.ko
@@ -320,5 +318,4 @@ wsa885x_i2c_dlkm.ko
 moto_uimem.ko
 st21nfc.ko
 st54spi_gpio.ko
-
 zsmalloc.ko
