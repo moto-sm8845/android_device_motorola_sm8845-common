@@ -38,6 +38,8 @@ lib_fixups: lib_fixups_user_type = {
     (
         'com.qualcomm.qti.dpm.api@1.0',
         'vendor.qti.diaghal@1.0',
+        'vendor.qti.diaghal-V1-ndk',
+        'vendor.qti.hardware.dpmaidlservice-V1-ndk',
         'vendor.qti.hardware.dpmservice@1.0',
         'vendor.qti.hardware.dpmservice@1.1',
         'vendor.qti.hardware.qccsyshal@1.0',
@@ -45,18 +47,24 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.hardware.qccsyshal@1.2',
         'vendor.qti.hardware.qccvndhal@1.0',
         'vendor.qti.hardware.wifidisplaysession@1.0',
+        'vendor.qti.ims.callcapabilityaidlservice-V1-ndk',
+        'vendor.qti.ims.connectionaidlservice-V1-ndk',
+        'vendor.qti.ims.rcssipaidlservice-V1-ndk',
+        'vendor.qti.ims.rcsuceaidlservice-V1-ndk',
         'vendor.qti.imsrtpservice@3.0',
         'vendor.qti.imsrtpservice@3.1',
     ): lib_fixup_vendor_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
-    # Built against audio.core-V3, which reexports audio.common-V4; the in-tree
-    # QTI audio HAL builds audio.core-V4 (audio.common-V5), and two versions of
-    # audio.common cannot meet in one module.
-    'vendor/lib64/libqtigefar.so': blob_fixup()
-        .replace_needed('android.hardware.audio.core-V3-ndk.so', 'android.hardware.audio.core-V4-ndk.so')
-        .replace_needed('android.media.audio.common.types-V4-ndk.so', 'android.media.audio.common.types-V5-ndk.so'),
+    # The stock audio core/effect HALs are V3/V4 prebuilts; libqtigefar.so
+    # must stay on the same generations instead of being patched to V4/V5.
+    # libaudioserviceexampleimpl.so is loaded in-process by the mandatory
+    # libaudiocorehal.default.so and needs the two compat shims for symbols
+    # Android 17 removed from libaudioutils/libbluetooth_audio_session_aidl.
+    'vendor/lib64/libaudioserviceexampleimpl.so': blob_fixup()
+        .add_needed('libaudioutils_shim.so')
+        .add_needed('libbluetooth_audio_session_aidl_shim.so'),
     # Only link media.c2-V1, while the tree's libcodec2_aidl_noisurface builds
     # media.c2-V2; a module cannot carry both generations.
     (
@@ -107,10 +115,13 @@ blob_fixups: blob_fixups_user_type = {
     # The stock blob carries the generic runtime's soname, but the QNN build
     # links it by the _qnn name; without this the fix lives only in the vendor
     # checkout and a re-extract reverts it.
-    # The stock fragment declares android.hardware.media.c2 without a version,
-    # which defaults to 1, but the service links media.c2-V2-ndk; without the
+    # The stock fragments declare android.hardware.media.c2 without a version,
+    # which defaults to 1, but the services link media.c2-V2-ndk; without the
     # bump servicemanager refuses the registration and every HW codec is gone.
-    'vendor/etc/vintf/manifest/c2_manifest_vendor.xml': blob_fixup()
+    (
+        'vendor/etc/vintf/manifest/c2_manifest_vendor.xml',
+        'vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml',
+    ): blob_fixup()
         .regex_replace(r'(\s*)(<name>android\.hardware\.media\.c2</name>)(?:\s*<version>\d+</version>)?', r'\1\2\1<version>2</version>'),
     'vendor/lib64/libhta_hexagon_runtime_qnn.so': blob_fixup()
         .fix_soname(),
