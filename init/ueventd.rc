@@ -654,3 +654,9 @@ subsystem mem_buf_vm
 /sys/devices/platform/soc/*.spi/spi_master/spi0/spi0.*/touchscreen/*    double_tap_pressed    0664    system  system
 /sys/devices/platform/soc/*.spi/spi_master/spi0/spi0.*/touchscreen/*    udfps_enabled         0664    system  system
 /sys/devices/platform/soc/*.spi/spi_master/spi0/spi0.*/touchscreen/*    udfps_pressed         0664    system  system
+
+# Goodix THP: raw frames in, injected input events out
+/dev/thp                  0666   system     system
+/dev/thp1                 0666   system     system
+/dev/input_agent          0660   system     system
+/dev/input_agent1         0660   system     system
