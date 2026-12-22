@@ -19,9 +19,9 @@
       "Values": [
         "9999999",
         "1651200",
-        "1536000",
+        "1555200",
         "1401600",
-        "729600"
+        "556800"
       ],
       "ResetOnInit": true
     },
@@ -61,10 +61,10 @@
       "Path": "/sys/devices/system/cpu/cpufreq/policy6/scaling_min_freq",
       "Values": [
         "9999999",
-        "1708800",
-        "1593600",
-        "1363200",
-        "998400"
+        "1651200",
+        "1497600",
+        "1382400",
+        "806400"
       ],
       "ResetOnInit": true
     },
@@ -179,8 +179,8 @@
       "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq",
       "Values": [
         "975000000",
-        "680000000",
-        "220000000"
+        "660000000",
+        "195000000"
       ],
       "ResetOnInit": true
     },
@@ -250,7 +250,7 @@
     },
     {
       "Name": "LLCCGoldBWHystTriggerCount",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3300.qcom,bwmon-llcc-gold/hyst_trigger_count",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3400.qcom,bwmon-llcc-gold/hyst_trigger_count",
       "Values": [
         "0",
         "3"
@@ -259,7 +259,7 @@
     },
     {
       "Name": "LLCCGoldBWHistMemory",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3300.qcom,bwmon-llcc-gold/hist_memory",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3400.qcom,bwmon-llcc-gold/hist_memory",
       "Values": [
         "0",
         "20"
@@ -268,7 +268,7 @@
     },
     {
       "Name": "LLCCGoldBWHystLength",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3300.qcom,bwmon-llcc-gold/hyst_length",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b3400.qcom,bwmon-llcc-gold/hyst_length",
       "Values": [
         "0",
         "10"
@@ -277,7 +277,7 @@
     },
     {
       "Name": "LLCCPrimeBWHystTriggerCount",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7300.qcom,bwmon-llcc-prime/hyst_trigger_count",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7400.qcom,bwmon-llcc-prime/hyst_trigger_count",
       "Values": [
         "0",
         "3"
@@ -286,7 +286,7 @@
     },
     {
       "Name": "LLCCPrimeBWHistMemory",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7300.qcom,bwmon-llcc-prime/hist_memory",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7400.qcom,bwmon-llcc-prime/hist_memory",
       "Values": [
         "0",
         "20"
@@ -295,7 +295,7 @@
     },
     {
       "Name": "LLCCPrimeBWHystLength",
-      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7300.qcom,bwmon-llcc-prime/hyst_length",
+      "Path": "/sys/devices/system/cpu/bus_dcvs/LLCC/310b7400.qcom,bwmon-llcc-prime/hyst_length",
       "Values": [
         "0",
         "10"
@@ -634,7 +634,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "680000000"
+      "Value": "660000000"
     },
     {
       "PowerHint": "Flipendo",
