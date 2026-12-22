@@ -87,12 +87,6 @@ vendor/etc/models/acd/event.eai
 vendor/etc/models/acd/music.eai
 vendor/etc/models/acd/speech.eai
 
-# Audio - radar
-vendor/etc/vintf/manifest/motorola.hardware.audio.radar2.xml
-vendor/lib64/hw/audio_radar.primary.default.so
-vendor/lib64/hw/motorola.hardware.audio.radar2-impl.so
-vendor/lib64/motorola.hardware.audio.radar2-V1-ndk.so
-
 # Audio - soundfx
 vendor/lib64/soundfx/libquasar.so
 
@@ -620,17 +614,11 @@ vendor/lib64/vendor.qti.memory.pasrmanager@1.1.so
 system_ext/framework/vendor.qti.hardware.alarm-V1.0-java.jar
 system_ext/lib64/vendor.qti.hardware.alarm@1.0.so
 vendor/bin/hw/vendor.qti.hardware.alarm-service
-vendor/bin/hw/vendor.zuialarm.hardware.alarm-service
 vendor/bin/power_off_alarm
-vendor/bin/zui_power_off_alarm
-vendor/etc/init/init.zuipoweroffalarm.rc
 vendor/etc/init/vendor.qti.hardware.alarm-service.rc
-vendor/etc/init/vendor.zuialarm.hardware.alarm-service.rc
 vendor/etc/vintf/manifest/vendor.qti.hardware.alarm.xml
-vendor/etc/vintf/manifest/vendor.zuialarm.hardware.alarm.xml
 vendor/lib64/hw/vendor.qti.hardware.alarm-impl.so
 vendor/lib64/vendor.qti.hardware.alarm-V1-ndk.so
-vendor/lib64/vendor.zuialarm.hardware.alarm-V1-ndk.so
 
 # Public libraries
 vendor/etc/public.libraries.txt

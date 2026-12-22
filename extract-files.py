@@ -79,6 +79,18 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace('ro.boot.using_zram_from_fstab', 'ro.vendor.zram.swapon'),
     'vendor/etc/init/init.vendor.wlan.rc': blob_fixup()
         .regex_replace(r'\nservice wifi_qos_daemon[\s\S]*', '\n'),
+    # fstab.qcom mounts modem as ext4; the charger fstab still says vfat.
+    'vendor/etc/charger_fstab.qcom': blob_fixup()
+        .regex_replace(
+            r'(/dev/block/bootdevice/by-name/modem\s+/vendor/firmware_mnt\s+)vfat\s+ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0',
+            r'\1ext4    ro,nosuid,nodev,context=u:object_r:firmware_file:s0',
+        ),
+    # The stock ROM ships no msm_irqbalance binary or config; drop the dead service.
+    'vendor/etc/init/hw/init.qti.kernel.rc': blob_fixup()
+        .regex_replace(
+            r'\nservice vendor\.msm_irqbalance [^\n]*\n(?:[ \t]+[^\n]*\n)*',
+            '\n',
+        ),
 
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .add_line_if_missing('sensors.moto_ext.so'),
