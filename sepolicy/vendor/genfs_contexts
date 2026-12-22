@@ -1,1 +1,14 @@
 genfscon sysfs /devices/platform/soc/soc:pmic-glink/soc:pmic-glink:battery-charger/tx_mode u:object_r:vendor_sysfs_wlc:s0
+
+# Display panel
+genfscon sysfs /devices/platform/soc/9800000.qcom,mdss_mdp/drm/card0/card0-DSI-1/panelName u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/9800000.qcom,mdss_mdp/drm/card0/card0-DSI-1/panelHwStatus u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/9800000.qcom,mdss_mdp/drm/card0/card0-DSI-2/panelName u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /devices/platform/soc/9800000.qcom,mdss_mdp/drm/card0/card0-DSI-2/panelHwStatus u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /class/drm/card0-DSI-1/panelName u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /class/drm/card0-DSI-1/panelHwStatus u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /class/drm/card0-DSI-2/panelName u:object_r:vendor_sysfs_graphics:s0
+genfscon sysfs /class/drm/card0-DSI-2/panelHwStatus u:object_r:vendor_sysfs_graphics:s0
+
+# Devicetree chosen node (panel name)
+genfscon sysfs /firmware/devicetree/base/chosen u:object_r:sysfs_dt_chosen:s0
