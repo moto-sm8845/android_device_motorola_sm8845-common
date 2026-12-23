@@ -18,8 +18,8 @@ from extract_utils.main import (
 )
 
 namespace_imports = [
-    'device/motorola/sm8550-common',
-    'hardware/qcom-caf/sm8550',
+    'device/motorola/sm8845-common',
+    'hardware/qcom-caf/sm8850',
     'hardware/qcom-caf/wlan',
     'hardware/motorola',
     'vendor/qcom/opensource/commonsys-intf/display',
@@ -38,6 +38,8 @@ lib_fixups: lib_fixups_user_type = {
     (
         'com.qualcomm.qti.dpm.api@1.0',
         'vendor.qti.diaghal@1.0',
+        'vendor.qti.diaghal-V1-ndk',
+        'vendor.qti.hardware.dpmaidlservice-V1-ndk',
         'vendor.qti.hardware.dpmservice@1.0',
         'vendor.qti.hardware.dpmservice@1.1',
         'vendor.qti.hardware.qccsyshal@1.0',
@@ -45,38 +47,105 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.hardware.qccsyshal@1.2',
         'vendor.qti.hardware.qccvndhal@1.0',
         'vendor.qti.hardware.wifidisplaysession@1.0',
+        'vendor.qti.ims.callcapabilityaidlservice-V1-ndk',
+        'vendor.qti.ims.connectionaidlservice-V1-ndk',
+        'vendor.qti.ims.rcssipaidlservice-V1-ndk',
+        'vendor.qti.ims.rcsuceaidlservice-V1-ndk',
         'vendor.qti.imsrtpservice@3.0',
         'vendor.qti.imsrtpservice@3.1',
     ): lib_fixup_vendor_suffix,
 }
 
 blob_fixups: blob_fixups_user_type = {
+    # The stock audio core/effect HALs are V3/V4 prebuilts; libqtigefar.so
+    # must stay on the same generations instead of being patched to V4/V5.
+    # libaudioserviceexampleimpl.so is loaded in-process by the mandatory
+    # libaudiocorehal.default.so and needs the two compat shims for symbols
+    # Android 17 removed from libaudioutils/libbluetooth_audio_session_aidl.
+    'vendor/lib64/libaudioserviceexampleimpl.so': blob_fixup()
+        .add_needed('libaudioutils_shim.so')
+        .add_needed('libbluetooth_audio_session_aidl_shim.so'),
+    # Only link media.c2-V1, while the tree's libcodec2_aidl_noisurface builds
+    # media.c2-V2; a module cannot carry both generations.
+    (
+        'vendor/bin/hw/vendor.qti.media.c2@1.0-service',
+        'vendor/bin/hw/vendor.qti.media.c2audio@1.0-service',
+    ): blob_fixup()
+        .replace_needed('android.hardware.media.c2-V1-ndk.so', 'android.hardware.media.c2-V2-ndk.so'),
     'system/framework/WfdCommon.jar': blob_fixup()
         .apktool_patch('blob-patches/WfdCommon.patch'),
     'system_ext/etc/permissions/moto-telephony.xml': blob_fixup()
         .regex_replace('/system/', '/system_ext/'),
     'system_ext/lib64/libwfdservice.so': blob_fixup()
         .replace_needed('android.media.audio.common.types-V4-cpp.so', 'android.media.audio.common.types-V5-cpp.so'),
-    'system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so': blob_fixup()
-        .replace_needed('libprotobuf-cpp-full.so', 'libprotobuf-cpp-full-21.7.so'),
     'system_ext/priv-app/ims/ims.apk': blob_fixup()
         .apktool_patch('ims-patches'),
-    ('vendor/bin/hw/android.hardware.security.keymint-service-qti', 'vendor/lib64/libqtikeymint.so'): blob_fixup()
-        .add_needed('android.hardware.security.rkp-V3-ndk.so'),
-    'vendor/bin/init.kernel.post_boot.sh': blob_fixup()
+    (
+        'vendor/bin/init.kernel.post_boot.sh',
+        'vendor/bin/init.kernel.post_boot-memory.sh',
+    ): blob_fixup()
         .regex_replace('ro.boot.using_zram_from_fstab', 'ro.vendor.zram.swapon'),
+    'vendor/etc/init/init.vendor.wlan.rc': blob_fixup()
+        .regex_replace(r'\nservice wifi_qos_daemon[\s\S]*', '\n'),
+    # fstab.qcom mounts modem as ext4; the charger fstab still says vfat.
+    'vendor/etc/charger_fstab.qcom': blob_fixup()
+        .regex_replace(
+            r'(/dev/block/bootdevice/by-name/modem\s+/vendor/firmware_mnt\s+)vfat\s+ro,shortname=lower,uid=1000,gid=1000,dmask=227,fmask=337,context=u:object_r:firmware_file:s0',
+            r'\1ext4    ro,nosuid,nodev,context=u:object_r:firmware_file:s0',
+        ),
+    # The stock ROM ships no msm_irqbalance binary or config; drop the dead service.
+    'vendor/etc/init/hw/init.qti.kernel.rc': blob_fixup()
+        .regex_replace(
+            r'\nservice vendor\.msm_irqbalance [^\n]*\n(?:[ \t]+[^\n]*\n)*',
+            '\n',
+        )
+        .regex_replace(r'\non property:vendor\.pasr\.enabled=false\n[ \t]+stop pasr-hal\n', '\n'),
+
     'vendor/etc/sensors/hals.conf': blob_fixup()
         .add_line_if_missing('sensors.moto_ext.so'),
     'vendor/etc/seccomp_policy/qwesd@2.0.policy': blob_fixup()
         .add_line_if_missing('pipe2: 1'),
     'vendor/etc/public.libraries.txt': blob_fixup()
-        .regex_replace('libqti-perfd-client.so\n', ''),
-    'vendor/etc/media_codecs_kalama.xml': blob_fixup()
-        .regex_replace('.*media_codecs_(google_audio|google_c2|google_telephony|google_video|vendor_audio).*\n', ''),
-    ('vendor/bin/hw/motorola.hardware.sensorext-service', 'vendor/lib64/libdpps.so', 'vendor/lib64/libsnapdragoncolor-manager.so'): blob_fixup()
+        .regex_replace('libqti-perfd-client.so\n', '')
+        .regex_replace(
+            r'(?:libiqi_bridge|libportrait_repair_qnn|libarc\.ion|libarcsoft_turbo_hdr_raw|libarcsoft_turbo_hdr_raw_portrait|libarcsoft_turbo_fusion_raw_super_night|libarcsoft_turbo_fusion_raw_portrait_super_night|libarcsoft_tf_sr|libarcsoft_turbo_motion_capture_raw|libarcsoft_stellartrack|libarcsoft_tf_portrait_distortion_correction|libhyperzoom\.arcsoft|libarcsoft_dualcam_refocus_image|libarcsoft_dualcam_refocus_preview|libarcsoft_dualcam_refocus_image_8845|libarcsoft_dualcam_refocus_preview_8845|libenginepostproc\.moto)\.so\n',
+            '',
+        ),
+    # Android 17 has no cgroup v1 cpuset; use a task profile instead.
+    (
+        'vendor/etc/init/vendor.qti.media.c2@1.0-service.rc',
+        'vendor/etc/init/vendor.qti.media.c2audio@1.0-service.rc',
+    ): blob_fixup()
+        .regex_replace(r'writepid /dev/cpuset/foreground/tasks', 'task_profiles ProcessCapacityHigh'),
+    # Only the 64-bit wfdservice binary is shipped.
+    'system_ext/etc/init/wfdservice.rc': blob_fixup()
+        .regex_replace(
+            r'\nservice wfdservice /system_ext/bin/wfdservice\n(?:[ \t]+[^\n]*\n)*',
+            '\n',
+        )
+        .regex_replace(r'\non property:vendor\.wfdservice=(?:enable|disable)\n[ \t]+(?:start|stop) wfdservice\n', '\n'),
+    # No vendor.tzlogd-dump service exists.
+    'vendor/etc/init/android.hardware.secure_element-service.qti.rc': blob_fixup()
+        .regex_replace(r'\non property:ro\.product\.is_production=false && property:persist\.vendor\.ese\.mute=\*\n[ \t]+start vendor\.tzlogd-dump\n', '\n'),
+    'vendor/bin/hw/motorola.hardware.sensorext-service': blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+    # libgralloctypes (in-tree) builds graphics.common-V7.
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
-        .add_needed('libcodec2_shim.so'),
+        .add_needed('libcodec2_shim.so')
+        .replace_needed('android.hardware.graphics.common-V5-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
+    # The stock blob carries the generic runtime's soname, but the QNN build
+    # links it by the _qnn name; without this the fix lives only in the vendor
+    # checkout and a re-extract reverts it.
+    # The stock fragments declare android.hardware.media.c2 without a version,
+    # which defaults to 1, but the services link media.c2-V2-ndk; without the
+    # bump servicemanager refuses the registration and every HW codec is gone.
+    (
+        'vendor/etc/vintf/manifest/c2_manifest_vendor.xml',
+        'vendor/etc/vintf/manifest/c2_manifest_vendor_audio.xml',
+    ): blob_fixup()
+        .regex_replace(r'(\s*)(<name>android\.hardware\.media\.c2</name>)(?:\s*<version>\d+</version>)?', r'\1\2\1<version>2</version>'),
+    'vendor/lib64/libhta_hexagon_runtime_qnn.so': blob_fixup()
+        .fix_soname(),
     'vendor/lib64/sensors.moto.so': blob_fixup()
         .add_needed('libbase_shim.so'),
     'vendor/lib64/vendor.libdpmframework.so': blob_fixup()
@@ -84,7 +153,7 @@ blob_fixups: blob_fixups_user_type = {
 }  # fmt: skip
 
 module = ExtractUtilsModule(
-    'sm8550-common',
+    'sm8845-common',
     'motorola',
     blob_fixups=blob_fixups,
     lib_fixups=lib_fixups,
