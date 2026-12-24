@@ -1,0 +1,2 @@
+# init.qti.write.sh runs via #!/vendor/bin/sh.
+allow vendor_qti_init_shell_bg vendor_shell_exec:file rx_file_perms;

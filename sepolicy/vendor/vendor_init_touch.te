@@ -1,0 +1,2 @@
+# init.mmi.touch.sh runs via #!/vendor/bin/sh.
+allow vendor_init_touch vendor_shell_exec:file rx_file_perms;

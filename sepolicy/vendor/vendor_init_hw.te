@@ -1,0 +1,3 @@
+# init.oem.hw.sh runs via #!/vendor/bin/sh and insmods /vendor/lib/modules/utags.ko.
+allow vendor_init_hw vendor_shell_exec:file rx_file_perms;
+r_dir_file(vendor_init_hw, vendor_file)

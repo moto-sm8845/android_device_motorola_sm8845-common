@@ -1,0 +1,2 @@
+# init.qti.media.sh runs via #!/vendor/bin/sh.
+allow vendor_qti_media vendor_shell_exec:file rx_file_perms;

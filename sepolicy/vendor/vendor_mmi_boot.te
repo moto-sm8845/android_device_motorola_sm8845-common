@@ -1,0 +1,2 @@
+# init.mmi.boot.sh runs via #!/vendor/bin/sh.
+allow vendor_mmi_boot vendor_shell_exec:file rx_file_perms;
