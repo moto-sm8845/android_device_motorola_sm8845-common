@@ -71,8 +71,7 @@ BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_CMDLINE += \
     firmware_class.path=/vendor/firmware_mnt/image \
     nosoftlockup \
-    printk.devkmsg=on \
-    sysctl.kernel.firmware_config.force_sysfs_fallback=1
+    printk.devkmsg=on
 BOARD_BOOTCONFIG += \
     androidboot.hardware=qcom \
     androidboot.hypervisor.protected_vm.supported=true \
