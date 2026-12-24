@@ -129,6 +129,32 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(r'\non property:ro\.product\.is_production=false && property:persist\.vendor\.ese\.mute=\*\n[ \t]+start vendor\.tzlogd-dump\n', '\n'),
     'vendor/bin/hw/motorola.hardware.sensorext-service': blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v34.so'),
+    # Stock audioeffecthal and libquasar were built against Android 16's
+    # libtinyxml2 (sizeof(XMLDocument) == 776); Android 17's libtinyxml2 11.0
+    # grew XMLDocument to 880 bytes and overflows their stack frames.
+    (
+        'vendor/lib64/hw/libaudioeffecthal.qti.so',
+        'vendor/lib64/soundfx/libquasar.so',
+    ): blob_fixup()
+        .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
+    # onekeymint-service-qti registers ISecureClock/default and
+    # ISharedSecret/default with VINTF stability and aborts main() if
+    # servicemanager rejects either one.
+    'vendor/etc/vintf/manifest/android.hardware.security.onekeymint-service-qti.xml': blob_fixup()
+        .regex_replace(
+            r'</manifest>',
+            '    <hal format="aidl">\n'
+            '        <name>android.hardware.security.secureclock</name>\n'
+            '        <version>1</version>\n'
+            '        <fqname>ISecureClock/default</fqname>\n'
+            '    </hal>\n'
+            '    <hal format="aidl">\n'
+            '        <name>android.hardware.security.sharedsecret</name>\n'
+            '        <version>1</version>\n'
+            '        <fqname>ISharedSecret/default</fqname>\n'
+            '    </hal>\n'
+            '</manifest>',
+        ),
     # libgralloctypes (in-tree) builds graphics.common-V7.
     'vendor/lib64/libqcodec2_core.so': blob_fixup()
         .add_needed('libcodec2_shim.so')
