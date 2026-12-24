@@ -138,6 +138,7 @@ PRODUCT_COPY_FILES += \
     $(CONFIG_HAL_SRC_DIR)/audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/sku_$(DEVICE_SKU)_qssi/audio_policy_configuration.xml)
 
 PRODUCT_COPY_FILES += \
+    $(AUDIO_HAL_DIR)/configs/common/bluetooth_qti_hearing_aid_audio_policy_configuration.xml:$(TARGET_COPY_OUT_VENDOR)/etc/bluetooth_qti_hearing_aid_audio_policy_configuration.xml \
     $(CONFIG_HAL_SRC_DIR)/audio_module_config_primary.xml:$(TARGET_COPY_OUT_VENDOR)/etc/audio/audio_module_config_primary.xml \
     $(CONFIG_HAL_SRC_DIR)/mem_logger_config.xml:$(TARGET_COPY_OUT_VENDOR)/etc/mem_logger_config.xml \
     $(CONFIG_HAL_SRC_DIR)/microphone_characteristics.xml:$(TARGET_COPY_OUT_VENDOR)/etc/microphone_characteristics.xml \
@@ -302,12 +303,16 @@ PRODUCT_PACKAGES += \
     FrameworksResCommon \
     LineageApertureAppCommon \
     LineageSdkCommon \
+    NfcResCommon \
     SystemUIResCommon \
     TelephonyResCommon \
     WifiResCommon \
     FrameworksResTarget \
     NcmTetheringOverlay \
     WifiResTarget
+
+# Recovery
+$(call soong_config_set_bool,recovery,target_recovery_uses_qti_drm,true)
 
 # Partitions
 PRODUCT_USE_DYNAMIC_PARTITIONS := true

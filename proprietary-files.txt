@@ -94,6 +94,7 @@ vendor/lib64/libstream_compress.so
 vendor/lib64/libstream_pcm.so
 
 # Audio misc
+vendor/etc/default_volume_tables.xml
 vendor/etc/models/acd/event.eai
 vendor/etc/models/acd/music.eai
 vendor/etc/models/acd/speech.eai
