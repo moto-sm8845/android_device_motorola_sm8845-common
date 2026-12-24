@@ -239,9 +239,13 @@ PRODUCT_PACKAGES += \
     IPACM_cfg.xml \
     IPACM_Filter_cfg.xml
 
+# Kernel
+PRODUCT_COPY_FILES += \
+    kernel/platform/kernel-6.12/vendor/motorola/sm8845/modules-lists/modules.systemdlkm_blocklist.msm.canoe:$(TARGET_COPY_OUT_VENDOR_DLKM)/lib/modules/system_dlkm.modules.blocklist
+
 # Keymint
 PRODUCT_PACKAGES += \
-    android.hardware.hardware_keystore.xml
+    android.hardware.hardware_keystore_V4.xml
 
 PRODUCT_COPY_FILES += \
     frameworks/native/data/etc/android.hardware.keystore.app_attest_key.xml:$(TARGET_COPY_OUT_VENDOR)/etc/permissions/android.hardware.keystore.app_attest_key.xml
@@ -473,11 +477,9 @@ PRODUCT_COPY_FILES += \
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
     hardware/motorola/vintf/device_framework_matrix.xml \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
-DEVICE_FRAMEWORK_MANIFEST_FILE += device/motorola/sm8845-common/vintf/framework_manifest.xml
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix_aidl.xml
 DEVICE_MANIFEST_FILE += \
-    device/motorola/sm8845-common/vintf/manifest.xml \
-    hardware/qcom-caf/sm8850/audio/primary-hal/configs/canoe/manifest_audio_qti_services.xml
+    device/motorola/sm8845-common/vintf/manifest.xml
 ODM_MANIFEST_FILES += \
     device/motorola/sm8845-common/vintf/bluetooth_audio.xml
 

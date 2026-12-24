@@ -37,6 +37,7 @@ vendor.audio.compress_capture.aac=true
 vendor.audio.compress_capture.enabled=true
 vendor.audio.enable.mirrorlink=false
 vendor.audio.flac.sw.decoder.24bit=true
+vendor.audio.hal.aidl.enabled=true
 vendor.audio.hal.boot.timeout.ms=20000
 vendor.audio.hal.output.suspend.supported=true
 vendor.audio.hdr.spf.record.enable=true
@@ -196,11 +197,14 @@ ro.frp.pst=/dev/block/bootdevice/by-name/frp
 # FUSE passthrough
 persist.sys.fuse.passthrough.enable=true
 
+# Crypto
+ro.crypto.metadata_init_delete_all_keys.enabled=true
+
 # Gatekeeper
+vendor.gatekeeper.disable_spu=true
 vendor.gatekeeper.is_security_level_spu=0
 
 # Graphics
-debug.egl.hw=0
 debug.sf.auto_latch_unsignaled=0
 debug.sf.disable_client_composition_cache=1
 debug.sf.early.app.duration=13666666
@@ -208,7 +212,6 @@ debug.sf.early.sf.duration=15666666
 debug.sf.earlyGl.app.duration=13666666
 debug.sf.earlyGl.sf.duration=15666666
 debug.sf.enable_gl_backpressure=1
-debug.sf.hw=0
 debug.sf.late.app.duration=13666666
 debug.sf.late.sf.duration=15666666
 debug.sf.predict_hwc_composition_strategy=0
@@ -233,6 +236,8 @@ ro.hardware.keystore_desede=true
 # Media
 debug.c2.use_dmabufheaps=1
 debug.stagefright.c2inputsurface=-1
+media.c2.hal.selection=aidl
+vendor.media.omx=0
 
 # Perf
 ro.vendor.extension_library=libqti-perfd-client.so
@@ -274,6 +279,7 @@ vendor.sensors.dynamic_sensor_op_timeout_ms=1600
 # SOC
 ro.hardware.soc.manufacturer=qcom
 ro.soc.manufacturer=QTI
+ro.vendor.board.family=f-canoe
 
 # Surfaceflinger
 ro.surface_flinger.enable_frame_rate_override=true

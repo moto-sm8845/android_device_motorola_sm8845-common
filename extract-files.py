@@ -37,6 +37,7 @@ lib_fixups: lib_fixups_user_type = {
     **lib_fixups,
     (
         'com.qualcomm.qti.dpm.api@1.0',
+        'vendor.qti.ImsRtpService-V2-ndk',
         'vendor.qti.diaghal@1.0',
         'vendor.qti.diaghal-V1-ndk',
         'vendor.qti.hardware.dpmaidlservice-V1-ndk',
@@ -53,6 +54,8 @@ lib_fixups: lib_fixups_user_type = {
         'vendor.qti.ims.rcsuceaidlservice-V1-ndk',
         'vendor.qti.imsrtpservice@3.0',
         'vendor.qti.imsrtpservice@3.1',
+        'vendor.qti.qccsyshal_aidl-V1-ndk',
+        'vendor.qti.qccvndhal_aidl-V2-ndk',
     ): lib_fixup_vendor_suffix,
 }
 

@@ -1034,6 +1034,8 @@ vendor/lib64/libsynx.so
 vendor/lib64/libthreadutils.so
 
 # SSGTZ
+vendor/bin/hlosminkdaemon
+vendor/etc/init/hlosminkdaemon.rc
 vendor/etc/ssg/ta_config.json
 vendor/etc/ssg/tz_whitelist.json
 
