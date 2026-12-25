@@ -1,0 +1,5 @@
+allow vendor_qfp-daemon vendor_fps_data_file:dir rw_dir_perms;
+allow vendor_qfp-daemon vendor_fps_data_file:file create_file_perms;
+allow vendor_qfp-daemon vendor_qfp-daemon_data_file:dir create_dir_perms;
+allow vendor_qfp-daemon sysfs_wake_lock:file rw_file_perms;
+set_prop(vendor_qfp-daemon, vendor_mot_fingerprint_prop)

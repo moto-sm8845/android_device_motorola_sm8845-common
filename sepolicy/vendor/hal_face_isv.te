@@ -1,0 +1,18 @@
+allow hal_face_isv fwk_camera_service:service_manager find;
+allow hal_face_isv surfaceflinger_service:service_manager find;
+binder_call(hal_face_isv, surfaceflinger)
+allow hal_face_isv surfaceflinger:fd use;
+hal_client_domain(hal_face_isv, hal_graphics_allocator)
+allow hal_face_isv gpu_device:chr_file { getattr open read write ioctl map };
+
+allow hal_face_isv tee_device:chr_file rw_file_perms;
+allow hal_face_isv vendor_dmabuf_qseecom_heap_device:chr_file r_file_perms;
+allow hal_face_isv vendor_dmabuf_qseecom_ta_heap_device:chr_file r_file_perms;
+
+allow hal_face_isv face_vendor_data_file:dir create_dir_perms;
+allow hal_face_isv face_vendor_data_file:file create_file_perms;
+
+get_prop(hal_face_isv, camera_config_prop)
+get_prop(hal_face_isv, vendor_display_prop)
+set_prop(hal_face_isv, vendor_tetras_prop)
+dontaudit hal_face_isv default_prop:file { getattr open read map };

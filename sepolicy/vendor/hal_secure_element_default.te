@@ -1,0 +1,6 @@
+allow hal_secure_element_default vendor_proc_hw:dir r_dir_perms;
+allow hal_secure_element_default vendor_proc_hw:file rw_file_perms;
+set_prop(hal_secure_element_default, vendor_mot_hw_prop)
+
+set_prop(vendor_hal_keymint_strongbox, vendor_secure_element_prop)
+set_prop(vendor_hal_weaver_default, vendor_secure_element_prop)
