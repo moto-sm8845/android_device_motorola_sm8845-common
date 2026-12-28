@@ -1,0 +1,4 @@
+dontaudit {
+    appdomain
+    system_server
+} vendor_hal_unsignedhexlp_service:service_manager find;
