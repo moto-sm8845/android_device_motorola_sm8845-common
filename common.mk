@@ -216,7 +216,7 @@ TARGET_USES_VULKAN := true
 # Init
 PRODUCT_PACKAGES += \
     fstab.qcom \
-    fstab.qcom.vendor_ramdisk \
+    fstab.qcom.first_stage_ramdisk \
     fstab.qcom.zram \
     init.mmi.charge_only.rc \
     init.mmi.chipset.rc \
