@@ -71,7 +71,8 @@ BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_CMDLINE += \
     firmware_class.path=/vendor/firmware_mnt/image \
     nosoftlockup \
-    printk.devkmsg=on
+    printk.devkmsg=on \
+    pstore.compress=none
 BOARD_BOOTCONFIG += \
     androidboot.hardware=qcom \
     androidboot.hypervisor.protected_vm.supported=true \
@@ -101,7 +102,6 @@ TARGET_KERNEL_PLATFORM_PATH := kernel/platform/kernel-$(TARGET_KERNEL_VERSION)
 # with the module BUILD files), so kernel.mk's legacy TARGET_KERNEL_CONFIG,
 # TARGET_KERNEL_EXT_MODULE_ROOT and TARGET_KERNEL_EXT_MODULES are dropped.
 
-BOARD_SYSTEM_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.system_dlkm))
 BOARD_VENDOR_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load))
 BOARD_SYSTEM_KERNEL_MODULES_BLOCKLIST_FILE := $(TARGET_KERNEL_PLATFORM_PATH)/$(TARGET_KERNEL_SOURCE)/modules-lists/modules.systemdlkm_blocklist.msm.canoe
 BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE := $(COMMON_PATH)/modules.vendor_blocklist
@@ -109,7 +109,6 @@ BOARD_VENDOR_RAMDISK_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/m
 BOARD_VENDOR_RAMDISK_KERNEL_MODULES_BLOCKLIST_FILE := $(BOARD_VENDOR_KERNEL_MODULES_BLOCKLIST_FILE)
 BOARD_VENDOR_RAMDISK_RECOVERY_KERNEL_MODULES_LOAD := $(strip $(shell cat $(COMMON_PATH)/modules.load.recovery))
 BOOT_KERNEL_MODULES := $(strip $(shell cat $(COMMON_PATH)/modules.load.recovery $(COMMON_PATH)/modules.load.vendor_ramdisk))
-SYSTEM_KERNEL_MODULES := $(strip $(shell cat $(COMMON_PATH)/modules.load.system_dlkm))
 
 
 # Metadata
@@ -157,6 +156,7 @@ TARGET_VENDOR_PROP += $(COMMON_PATH)/vendor.prop
 
 # Recovery
 BOARD_EXCLUDE_KERNEL_FROM_RECOVERY_IMAGE := true
+BOARD_RECOVERY_IMAGE_PREPARE = mkdir -p $(TARGET_RECOVERY_ROOT_OUT)/vendor && ln -sfn /system/lib64 $(TARGET_RECOVERY_ROOT_OUT)/vendor/lib64
 TARGET_RECOVERY_PIXEL_FORMAT := RGBX_8888
 TARGET_USERIMAGES_USE_F2FS := true
 TARGET_RECOVERY_FSTAB := $(COMMON_PATH)/init/fstab.qcom

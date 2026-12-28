@@ -317,4 +317,5 @@ wsa885x_i2c_dlkm.ko
 moto_uimem.ko
 st21nfc.ko
 st54spi_gpio.ko
+zram.ko
 zsmalloc.ko
