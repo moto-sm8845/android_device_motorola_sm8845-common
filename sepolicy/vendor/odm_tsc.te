@@ -19,3 +19,4 @@ allow odm_tsc vendor_touch_data_file:file create_file_perms;
 allow odm_tsc vendor_touch_data_file:fifo_file create_file_perms;
 allow odm_tsc self:capability sys_nice;
 get_prop(odm_tsc, vendor_mot_touchscreen_prop)
+dontaudit odm_tsc self:tcp_socket create;

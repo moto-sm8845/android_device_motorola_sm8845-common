@@ -1,0 +1,2 @@
+# MediaCodec HAL (SM8845)
+get_prop(mediacodec, vendor_soc_name_prop)

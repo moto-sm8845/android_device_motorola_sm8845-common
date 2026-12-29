@@ -1,0 +1,2 @@
+# Allow cameraserver bidirectional binder with hal_face (Tetras libcamera2ndk_vendor)
+hal_client_domain(cameraserver, hal_face)

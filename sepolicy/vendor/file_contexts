@@ -1,5 +1,5 @@
 # Fingerprint
-# Handled by the Motorola AIDL fingerprint HAL in vendor.
+/data/vendor/\.fps(/.*)?                                     u:object_r:vendor_fps_data_file:s0
 
 # Display Panel
 /(vendor|system/vendor)/bin/hw/com\.motorola\.hardware\.display\.panel-service u:object_r:hal_motorola_display_panel_default_exec:s0

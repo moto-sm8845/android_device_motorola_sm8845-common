@@ -1,3 +1,14 @@
-# init.oem.hw.sh runs via #!/vendor/bin/sh and insmods /vendor/lib/modules/utags.ko.
+# init.oem.hw.sh runs via #!/vendor/bin/sh, insmods /vendor/lib/modules/utags.ko,
+# and invokes motobox expat against /vendor/etc/vhw.xml, /proc/bootconfig,
+# /proc/{hw,config}, and /sys/firmware/devicetree/base/chosen(/mmi).
 allow vendor_init_hw vendor_shell_exec:file rx_file_perms;
 r_dir_file(vendor_init_hw, vendor_file)
+r_dir_file(vendor_init_hw, firmware_file)
+r_dir_file(vendor_init_hw, fsg_file)
+r_dir_file(vendor_init_hw, mnt_vendor_file)
+allow vendor_init_hw proc_bootconfig:file r_file_perms;
+allow vendor_init_hw sysfs_dt_chosen:dir r_dir_perms;
+allow vendor_init_hw sysfs_dt_chosen:file r_file_perms;
+r_dir_file(vendor_init_hw, vendor_sysfs_devicetree_mmi)
+allow vendor_init_hw kernel:key search;
+allow vendor_init_hw kmsg_device:chr_file rw_file_perms;

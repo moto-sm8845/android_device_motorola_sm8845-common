@@ -1,0 +1,2 @@
+# Audio HAL (SM8845 / vantage / avr)
+set_prop(hal_audio_default, vendor_mot_audio_prop)

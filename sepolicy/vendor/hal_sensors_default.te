@@ -1,0 +1,5 @@
+# Sensors multihal (SM8845)
+allow hal_sensors_default hal_graphics_composer_service:service_manager find;
+allow hal_sensors_default uhid_device:chr_file rw_file_perms;
+allow hal_sensors_default vendor_sysfs_graphics:file r_file_perms;
+get_prop(hal_sensors_default, vendor_camera_prop)
