@@ -77,8 +77,10 @@ vendor/lib64/libaualgo_foundation.so
 vendor/lib64/libaudio_log_utils.so
 vendor/lib64/libaudioplatformconverter.qti.so;DISABLE_DEPS
 vendor/lib64/libaudioserviceexampleimpl.so;DISABLE_DEPS
+vendor/lib64/libaw-utils.so
 vendor/lib64/libdapparamstorage.so
 vendor/lib64/libdev_bt.so
+vendor/lib64/libdev_speaker.so
 vendor/lib64/libext_tflite_c.so
 vendor/lib64/libmcs.so
 vendor/lib64/libpal_net_if.so
@@ -92,6 +94,7 @@ vendor/lib64/libsession_voice.so
 vendor/lib64/libsession_voice_config.so
 vendor/lib64/libstream_compress.so
 vendor/lib64/libstream_pcm.so
+vendor/lib64/libtfa_utils.so
 
 # Audio misc
 vendor/etc/default_volume_tables.xml
@@ -101,6 +104,7 @@ vendor/etc/models/acd/speech.eai
 
 # Audio - soundfx
 vendor/lib64/soundfx/libquasar.so
+vendor/lib64/soundfx/libvolumelistener.so;DISABLE_DEPS
 
 # Bluetooth
 vendor/bin/hw/android.hardware.bluetooth@aidl-service-qti
@@ -128,42 +132,88 @@ vendor/lib64/libbluetooth_audio_session_qti_2_1.so
 vendor/lib64/libbt-hidlclient.so
 
 # CACert
-vendor/app/CACertService/CACertService.apk;PRESIGNED
+vendor/app/CACertService/CACertService.apk
 vendor/etc/vintf/manifest/cacert-saidl.xml
 vendor/lib64/libcacertclient.so
 vendor/lib64/libjnihelper.so
 vendor/lib64/vendor.qti.hardware.cacertaidlservice-V1-ndk.so
 
-# Camera - ICP
-vendor/firmware/CAMERA_ICP.b00
-vendor/firmware/CAMERA_ICP.b01
-vendor/firmware/CAMERA_ICP.b02
-vendor/firmware/CAMERA_ICP.b03
-vendor/firmware/CAMERA_ICP.b04
-vendor/firmware/CAMERA_ICP.b05
-vendor/firmware/CAMERA_ICP.b06
-vendor/firmware/CAMERA_ICP.b07
-vendor/firmware/CAMERA_ICP.b08
-vendor/firmware/CAMERA_ICP.b09
-vendor/firmware/CAMERA_ICP.b10
-vendor/firmware/CAMERA_ICP.b11
-vendor/firmware/CAMERA_ICP.b12
-vendor/firmware/CAMERA_ICP.b13
-vendor/firmware/CAMERA_ICP.b14
-vendor/firmware/CAMERA_ICP.b15
-vendor/firmware/CAMERA_ICP.b16
-vendor/firmware/CAMERA_ICP.b17
-vendor/firmware/CAMERA_ICP.b18
-vendor/firmware/CAMERA_ICP.b19
-vendor/firmware/CAMERA_ICP.b20
-vendor/firmware/CAMERA_ICP.elf
-vendor/firmware/CAMERA_ICP.mbn
-vendor/firmware/CAMERA_ICP.mdt
-vendor/firmware/CAMERA_ICP_170.elf
+# Camera - ICP & EVA Firmware
+vendor/firmware/CAMERA_ICP_1.b00
+vendor/firmware/CAMERA_ICP_1.b01
+vendor/firmware/CAMERA_ICP_1.b02
+vendor/firmware/CAMERA_ICP_1.b03
+vendor/firmware/CAMERA_ICP_1.b04
+vendor/firmware/CAMERA_ICP_1.b05
+vendor/firmware/CAMERA_ICP_1.b06
+vendor/firmware/CAMERA_ICP_1.b07
+vendor/firmware/CAMERA_ICP_1.b08
+vendor/firmware/CAMERA_ICP_1.b09
+vendor/firmware/CAMERA_ICP_1.b10
+vendor/firmware/CAMERA_ICP_1.b11
+vendor/firmware/CAMERA_ICP_1.b12
+vendor/firmware/CAMERA_ICP_1.b13
+vendor/firmware/CAMERA_ICP_1.b14
+vendor/firmware/CAMERA_ICP_1.b15
+vendor/firmware/CAMERA_ICP_1.b16
+vendor/firmware/CAMERA_ICP_1.b17
+vendor/firmware/CAMERA_ICP_1.b18
+vendor/firmware/CAMERA_ICP_1.b19
+vendor/firmware/CAMERA_ICP_1.b20
+vendor/firmware/CAMERA_ICP_1.elf
+vendor/firmware/CAMERA_ICP_1.mbn
+vendor/firmware/CAMERA_ICP_1.mdt
+vendor/firmware/evass.b00
+vendor/firmware/evass.b01
+vendor/firmware/evass.b02
+vendor/firmware/evass.b03
+vendor/firmware/evass.b04
+vendor/firmware/evass.b05
+vendor/firmware/evass.b06
+vendor/firmware/evass.b07
+vendor/firmware/evass.b08
+vendor/firmware/evass.b09
+vendor/firmware/evass.b10
+vendor/firmware/evass.b11
+vendor/firmware/evass.b12
+vendor/firmware/evass.b13
+vendor/firmware/evass.b14
+vendor/firmware/evass.b15
+vendor/firmware/evass.b16
+vendor/firmware/evass.b17
+vendor/firmware/evass.b18
+vendor/firmware/evass.b19
+vendor/firmware/evass.mbn
+vendor/firmware/evass.mdt
+
+# Adreno GPU Firmware
+vendor/firmware/gen80000_aqe.fw
+vendor/firmware/gen80000_gmu.bin
+vendor/firmware/gen80000_sqe.fw
+vendor/firmware/gen80000_zap.mbn
+vendor/firmware/gen80200_aqe.fw
+vendor/firmware/gen80200_gmu.bin
+vendor/firmware/gen80200_sqe.fw
+vendor/firmware/gen80200_zap.mbn
+vendor/firmware/gen80900_aqe.fw
+vendor/firmware/gen80900_gmu.bin
+vendor/firmware/gen80900_sqe.fw
+vendor/firmware/gen80900_zap.mbn
 
 # Camera - Motorola
 system_ext/lib64/motorola.hardware.camera.desktop@1.0.so
 system_ext/lib64/motorola.hardware.camera.desktop@2.0.so
+
+# QSN
+vendor/lib64/qsn1nrt430.bin
+vendor/lib64/qsn1nrt43270.bin
+vendor/lib64/qsn1rt1690_vga.bin
+vendor/lib64/qsn1rt169270_vga.bin
+vendor/lib64/qsn1rt430_vga.bin
+vendor/lib64/qsn1rt43270_vga.bin
+vendor/lib64/qsn2all.bin
+vendor/lib64/qsn3_video.bin
+vendor/lib64/qsn3all.bin
 
 # CDSP
 vendor/bin/cdsprpcd
@@ -274,25 +324,43 @@ vendor/lib64/libhdrdynamicootf.so
 vendor/lib64/libmemutils.so
 
 # Display - SDM
+vendor/bin/hw/vendor.qti.hardware.display.composer-service;DISABLE_DEPS
 vendor/etc/clstc_config_library.xml
+vendor/etc/display/DPU10__.xml
+vendor/etc/display/DPU11__.xml
+vendor/etc/display/DPU1230.xml
+vendor/etc/display/DPU1240.xml
+vendor/etc/display/DPU12__.xml
+vendor/etc/display/DPU1310.xml
+vendor/etc/display/DPU13__.xml
 vendor/etc/display/DPU9__.xml
 vendor/etc/display/advanced_sf_offsets.xml
+vendor/etc/display/pipe_config_DPU11__.xml
 vendor/etc/display/thermallevel_to_fps.xml
+vendor/lib64/com.motorola.hardware.display.config-V1-ndk.so
 vendor/lib64/libclstc_algorithm_adapter.so
 vendor/lib64/libclstc_gcp_adapter.so
 vendor/lib64/libclstc_tm.so
 vendor/lib64/libdisplayqos.so
 vendor/lib64/libdisplayskuutils.so
+vendor/lib64/libdrmutils.so
 vendor/lib64/libfeutils.so
 vendor/lib64/libgame_enhance.so
+vendor/lib64/libgpu_tonemapper.so
+vendor/lib64/libhistogram.so
 vendor/lib64/libintervmipc.so
 vendor/lib64/libqseed3.so
 vendor/lib64/librcmask.so
 vendor/lib64/libsdedrm.so
+vendor/lib64/libsdm-brightnessaware-parser.so
 vendor/lib64/libsdm-color.so
 vendor/lib64/libsdm-colormgr-algo.so
 vendor/lib64/libsdm-disp-vndapis.so
+vendor/lib64/libsdmclient.so
+vendor/lib64/libsdmcore.so
+vendor/lib64/libsdmdal.so
 vendor/lib64/libsdmextension.so
+vendor/lib64/libsdmutils.so
 vendor/lib64/libtestutils.so
 vendor/lib64/libtinyxml2_1.so
 vendor/lib64/libvmfilexfer.so
@@ -403,6 +471,8 @@ vendor/bin/lowi-server
 vendor/bin/xtra-daemon
 vendor/etc/init/android.hardware.gnss-aidl-service-qti.rc
 vendor/etc/init/loc-launcher.rc
+vendor/etc/init/lowi-server.rc
+vendor/etc/init/xtra-daemon.rc
 vendor/etc/vintf/manifest/android.hardware.gnss-aidl-service-qti.xml
 vendor/etc/vintf/manifest/vendor.qti.gnss-service.xml
 vendor/lib64/hw/android.hardware.gnss-aidl-impl-qti.so
@@ -451,8 +521,11 @@ vendor/lib64/egl/libq3dtools_adreno.so;SYMLINK=vendor/lib64/libq3dtools_adreno.s
 vendor/lib64/egl/libq3dtools_esx.so
 vendor/lib64/libCB.so
 vendor/lib64/libOpenCL.so
+vendor/lib64/libOpenCL_adreno.so
 vendor/lib64/libadreno_app_profiles.so
+vendor/lib64/libadreno_compiler_cl.so
 vendor/lib64/libadreno_utils.so
+vendor/lib64/libiccprofile.so
 vendor/lib64/libgpudataproducer.so
 vendor/lib64/libgsl.so
 vendor/lib64/libkcl.so
@@ -576,6 +649,7 @@ vendor/etc/media_codecs_performance_canoe_v1_vendor.xml:vendor/etc/media_codecs_
 vendor/etc/media_profiles_V1_0.xml
 vendor/etc/media_profiles_canoe_sku3.xml
 vendor/etc/media_profiles_canoe_v1.xml
+vendor/etc/media_profiles_vendor.xml
 
 # Mink-Lowi Interface daemon
 vendor/bin/mlid
@@ -595,9 +669,94 @@ vendor/lib64/libQnnHtp.so
 vendor/lib64/libQnnHtpNetRunExtensions.so
 vendor/lib64/libQnnHtpPrepare.so
 vendor/lib64/libQnnHtpProfilingReader.so
+vendor/lib64/libQnnHtpV81CalculatorStub.so
+vendor/lib64/libQnnHtpV81Stub.so
+vendor/lib64/libQnnNetRunDirectV81Stub.so
 vendor/lib64/libQnnSaver.so
 vendor/lib64/libQnnSystem.so
 vendor/lib64/libhta_hexagon_runtime_qnn.so
+vendor/lib64/libnspextensioncopyservice.so
+vendor/lib64/libnspextensionfrcservice.so
+vendor/lib64/libnspextensiongenericqnnservice.so
+vendor/lib64/libnspextensionsuperresolutionservice.so
+vendor/lib64/libnspframework.so
+
+# BitML camera NPU models (SM8845)
+odm/lib64/bm6a81v04s14n00.sm8845.bin
+odm/lib64/bm6a81v04s14n01.sm8845.bin
+odm/lib64/bm6a81v04s14n02.bin
+odm/lib64/bm6a81v04s14n05.bin
+odm/lib64/bm6a81v04s14n06.bin
+odm/lib64/bm6a81v04s14n08.bin
+odm/lib64/bm6a81v04s14n12.bin
+odm/lib64/bm6a81v04s14n16.bin
+odm/lib64/bm6a81v04s14n17.bin
+odm/lib64/bm6a81v04s14n18.bin
+odm/lib64/bm6a81v04s14n19.bin
+odm/lib64/bm6a81v04s14n20.bin
+odm/lib64/bm6a81v04s14n21.bin
+odm/lib64/bm6a81v04s14n22.bin
+odm/lib64/bm6a81v04s14n23.bin
+odm/lib64/bm6a81v04s14n24.bin
+odm/lib64/bm6a81v04s14n25.bin
+odm/lib64/bm6a81v04s14n28.bin
+odm/lib64/bm6a81v04s14n35.sm8845.bin
+odm/lib64/bm6a81v04s14n36.sm8845.bin
+odm/lib64/bm6a81v04s14n38.sm8845.bin
+odm/lib64/bm6a81v04s14n39.sm8845.bin
+odm/lib64/bm6a81v04s14n43.bin
+odm/lib64/bm6a81v04s14n44.bin
+odm/lib64/bm6a81v04s14n45.bin
+odm/lib64/bm6a81v04s14n50.sm8845.bin
+odm/lib64/bm6a81v04s14n51.sm8845.bin
+odm/lib64/bm6a81v04s14n54.bin
+odm/lib64/bm6a81v04s14n56.bin
+odm/lib64/bm6a81v04s14n57.bin
+odm/lib64/bm6a81v04s14n58.bin
+odm/lib64/bm6a81v04s14n59.bin
+odm/lib64/bm6a81v04s14n62.bin
+odm/lib64/bm6a81v04s14n63.bin
+odm/lib64/bm6a81v04s14n64.bin
+odm/lib64/bm6a81v04s14n65.bin
+odm/lib64/bm6a81v04s14n66.bin
+odm/lib64/bm6a81v04s14n67.bin
+odm/lib64/bm6a81v04s14n68.bin
+odm/lib64/bm6a81v04s14n69.bin
+odm/lib64/bm6a81v04s14n70.bin
+odm/lib64/bm6a81v04s14n71.bin
+odm/lib64/bm6a81v04s14n72.bin
+odm/lib64/bm6a81v04s14n73.bin
+odm/lib64/bm6a81v04s14n74.bin
+odm/lib64/bm6a81v08s14n03.bin
+odm/lib64/bm6a81v08s14n04.bin
+odm/lib64/bm6a81v08s14n07.bin
+odm/lib64/bm6a81v08s14n09.bin
+odm/lib64/bm6a81v08s14n10.bin
+odm/lib64/bm6a81v08s14n11.bin
+odm/lib64/bm6a81v08s14n13.bin
+odm/lib64/bm6a81v08s14n14.bin
+odm/lib64/bm6a81v08s14n15.bin
+odm/lib64/bm6a81v08s14n29.bin
+odm/lib64/bm6a81v08s14n31.bin
+odm/lib64/bm6a81v08s14n32.bin
+odm/lib64/bm6a81v08s14n33.bin
+odm/lib64/bm6a81v08s14n34.bin
+odm/lib64/bm6a81v08s14n37.bin
+odm/lib64/bm6a81v08s14n55.bin
+odm/lib64/bm6a81v08s14n60.bin
+odm/lib64/bm6a81v08s14n75.bin
+odm/lib64/bm6a81v08s14n76.bin
+odm/lib64/bm6a81v08s14n78.bin
+odm/lib64/bm6a81v08s14n80.bin
+odm/lib64/bm6a81v08s14n83.bin
+odm/lib64/bm6a81v08s14n85.bin
+odm/lib64/bm6a81v08s14n87.bin
+odm/lib64/bm6a81v08s14n88.bin
+odm/lib64/gaussianfiltcoeff.bin
+odm/lib64/outconvfiltcoeff.bin
+odm/lib64/outconvfiltcoeffcq2x2.bin
+odm/lib64/outconvfiltcoeffcq4x4.bin
+odm/lib64/outconvfiltcoeffqpd4x4.bin
 
 # OEM
 vendor/bin/motobox;SYMLINK=vendor/bin/expat
@@ -628,10 +787,8 @@ vendor/lib64/vendor.qti.hardware.alarm-V1-ndk.so
 vendor/etc/public.libraries.txt
 
 # QCC - System
-system_ext/app/QCC/QCC.apk;PRESIGNED
-system_ext/bin/qccsyshal@1.2-service
+system_ext/app/QCC/QCC.apk
 system_ext/bin/qccsyshal_aidl-service
-system_ext/etc/init/vendor.qti.hardware.qccsyshal@1.2-service.rc
 system_ext/etc/init/vendor.qti.qccsyshal_aidl-service.rc
 system_ext/etc/permissions/com.qti.qcc.vendor_qcc.xml
 system_ext/etc/vintf/manifest/vendor.qti.qccsyshal_aidl-service.xml
@@ -641,7 +798,6 @@ system_ext/lib64/libqccdme.so
 system_ext/lib64/libqccfileservice.so
 system_ext/lib64/vendor.qti.hardware.qccsyshal@1.0.so
 system_ext/lib64/vendor.qti.hardware.qccsyshal@1.1.so
-system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2-halimpl.so
 system_ext/lib64/vendor.qti.hardware.qccsyshal@1.2.so
 system_ext/lib64/vendor.qti.hardware.qccvndhal@1.0.so
 system_ext/lib64/vendor.qti.qccsyshal_aidl-V1-ndk.so
@@ -768,8 +924,11 @@ vendor/etc/vintf/manifest/vendor.qti.hardware.radio.qtiradioconfig.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.radio.uim.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.radio.uim_remote_client.xml
 vendor/etc/vintf/manifest/vendor.qti.hardware.radio.uim_remote_server.xml
+vendor/lib64/cellularSecurityModule.so
 vendor/lib64/deviceInfoServiceModuleNr.so
+vendor/lib64/libCsecClient.so
 vendor/lib64/libQtiRilLoadable.so
+vendor/lib64/libWlanServiceJni.so
 vendor/lib64/libconfigdb.so
 vendor/lib64/liblog_vendor.so
 vendor/lib64/liblqe.so
@@ -894,6 +1053,7 @@ system_ext/lib64/vendor.qti.ImsRtpService-V2-ndk.so
 system_ext/lib64/vendor.qti.ims.datachannelservice-V3-ndk.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.0.so
 system_ext/lib64/vendor.qti.imsrtpservice@3.1.so
+system_ext/lib64/libSurfaceUtil_jni.so
 system_ext/priv-app/ims/ims.apk
 
 # RIL - IMS
@@ -965,6 +1125,7 @@ vendor/bin/init.qcom.sensors.sh
 vendor/bin/sscrpcd
 vendor/etc/init/init.vendor.sensors.rc
 
+vendor/etc/init/vendor.qti.fastrpc.pd-default-config.rc
 vendor/etc/init/vendor.sensors.sscrpcd.rc
 # The dump ships a copy of the multihal VINTF fragment, but
 # hardware/interfaces/sensors/aidl/multihal already installs the vintf_fragment
@@ -972,7 +1133,10 @@ vendor/etc/init/vendor.sensors.sscrpcd.rc
 # copy collides with it in MODULE.TARGET.ETC. Installed copy is byte-identical
 # apart from the manifest version attribute, so drop the blob's.
 vendor/lib64/hw/sensors.dynamic_sensor_hal.so
+vendor/lib64/libQshQmiIDL.so
+vendor/lib64/libQshSession.so
 vendor/lib64/libqsh.so
+vendor/lib64/libqsh_ble_pb.so
 vendor/lib64/libsdsprpc.so
 vendor/lib64/libsensorcal.so
 vendor/lib64/libsensorslog.so
@@ -1049,7 +1213,7 @@ vendor/etc/init/init_thermal-engine-v2.rc
 vendor/lib64/libthermalclient.so
 
 # Time services
-vendor/app/TimeService/TimeService.apk;PRESIGNED
+vendor/app/TimeService/TimeService.apk
 vendor/bin/time_daemon
 vendor/etc/init/init.time_daemon.rc
 vendor/lib64/libtime_genoff.so
@@ -1081,9 +1245,16 @@ vendor/lib64/vendor.qti.hardware.vpp@1.2.so
 vendor/lib64/vendor.qti.hardware.vpp@1.3.so
 
 # VPU Firmware
-vendor/firmware/vpu20_1v.mbn
-vendor/firmware/vpu20_1v_unsigned.mbn
-vendor/firmware/vpu30_4v.mbn
+vendor/firmware/venus_unsigned.mbn
+vendor/firmware/venus_v6.mbn
+vendor/firmware/venus_v6_rsa.mbn
+vendor/firmware/venus_v7.mbn
+vendor/firmware/vpu40_1v.mbn
+vendor/firmware/vpu40_1v_unsigned.mbn
+vendor/firmware/vpu40_2v.mbn
+vendor/firmware/vpu40_2v_unsigned.mbn
+vendor/firmware/vpu40_2v_v1.mbn
+vendor/firmware/vpu40_2v_v1_unsigned.mbn
 
 # Widevine DRM
 vendor/lib64/libtrustedapploader.so

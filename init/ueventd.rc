@@ -687,3 +687,25 @@ subsystem mem_buf_vm
 /dev/thp1                 0666   system     system
 /dev/input_agent          0660   system     system
 /dev/input_agent1         0660   system     system
+
+# FastRPC sysfs
+/sys/kernel/fastrpc/lpass* domain_id          0444   root     system
+/sys/kernel/fastrpc/lpass* instance_id        0444   root     system
+/sys/kernel/fastrpc/lpass* legacy_id          0444   root     system
+/sys/kernel/fastrpc/lpass* legacy_name        0444   root     system
+/sys/kernel/fastrpc/lpass* name               0444   root     system
+/sys/kernel/fastrpc/lpass* status             0444   root     system
+/sys/kernel/fastrpc/lpass* type               0444   root     system
+/sys/kernel/fastrpc/nsp* domain_id            0444   root     system
+/sys/kernel/fastrpc/nsp* instance_id          0444   root     system
+/sys/kernel/fastrpc/nsp* legacy_id            0444   root     system
+/sys/kernel/fastrpc/nsp* legacy_name          0444   root     system
+/sys/kernel/fastrpc/nsp* name                 0444   root     system
+/sys/kernel/fastrpc/nsp* status               0444   root     system
+/sys/kernel/fastrpc/nsp* type                 0444   root     system
+
+# QCOM Haptics calibration sysfs
+/sys/class/qcom-haptics    i_gain_error        0440    system    audio
+/sys/class/qcom-haptics    lra_f0_cal_in_play  0440    system    audio
+/sys/class/qcom-haptics    lra_frequency_hz    0440    system    audio
+/sys/class/qcom-haptics    v_gain_error        0440    system    audio

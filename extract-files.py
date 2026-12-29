@@ -111,7 +111,7 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/public.libraries.txt': blob_fixup()
         .regex_replace('libqti-perfd-client.so\n', '')
         .regex_replace(
-            r'(?:libiqi_bridge|libportrait_repair_qnn|libarc\.ion|libarcsoft_turbo_hdr_raw|libarcsoft_turbo_hdr_raw_portrait|libarcsoft_turbo_fusion_raw_super_night|libarcsoft_turbo_fusion_raw_portrait_super_night|libarcsoft_tf_sr|libarcsoft_turbo_motion_capture_raw|libarcsoft_stellartrack|libarcsoft_tf_portrait_distortion_correction|libhyperzoom\.arcsoft|libarcsoft_dualcam_refocus_image|libarcsoft_dualcam_refocus_preview|libarcsoft_dualcam_refocus_image_8845|libarcsoft_dualcam_refocus_preview_8845|libenginepostproc\.moto)\.so\n',
+            r'(?:libiqi_bridge|libportrait_repair_qnn|libarcsoft_turbo_hdr_raw|libarcsoft_turbo_hdr_raw_portrait|libarcsoft_turbo_fusion_raw_super_night|libarcsoft_turbo_fusion_raw_portrait_super_night|libarcsoft_tf_sr|libarcsoft_turbo_motion_capture_raw|libarcsoft_stellartrack|libarcsoft_tf_portrait_distortion_correction|libhyperzoom\.arcsoft|libarcsoft_dualcam_refocus_image|libarcsoft_dualcam_refocus_preview|libarcsoft_dualcam_refocus_image_8845|libarcsoft_dualcam_refocus_preview_8845|libenginepostproc\.moto)\.so\n',
             '',
         ),
     # Android 17 has no cgroup v1 cpuset; use a task profile instead.
@@ -136,7 +136,10 @@ blob_fixups: blob_fixups_user_type = {
     # libtinyxml2 (sizeof(XMLDocument) == 776); Android 17's libtinyxml2 11.0
     # grew XMLDocument to 880 bytes and overflows their stack frames.
     (
+        'vendor/bin/hw/vendor.qti.hardware.display.composer-service',
         'vendor/lib64/hw/libaudioeffecthal.qti.so',
+        'vendor/lib64/libsdmclient.so',
+        'vendor/lib64/libsdmcore.so',
         'vendor/lib64/soundfx/libquasar.so',
     ): blob_fixup()
         .replace_needed('libtinyxml2.so', 'libtinyxml2-v36.so'),
