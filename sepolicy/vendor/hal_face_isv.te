@@ -17,3 +17,4 @@ allow hal_face_isv face_vendor_data_file:file create_file_perms;
 get_prop(hal_face_isv, camera_config_prop)
 get_prop(hal_face_isv, vendor_display_prop)
 set_prop(hal_face_isv, vendor_tetras_prop)
+dontaudit hal_face_isv default_prop:file { getattr open read map };
