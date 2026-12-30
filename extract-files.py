@@ -68,6 +68,8 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/lib64/libaudioserviceexampleimpl.so': blob_fixup()
         .add_needed('libaudioutils_shim.so')
         .add_needed('libbluetooth_audio_session_aidl_shim.so'),
+    'vendor/lib64/libmdmcutback.so': blob_fixup()
+        .add_needed('libshim_sensors.so'),
     # Only link media.c2-V1, while the tree's libcodec2_aidl_noisurface builds
     # media.c2-V2; a module cannot carry both generations.
     (
@@ -109,11 +111,15 @@ blob_fixups: blob_fixups_user_type = {
     'vendor/etc/seccomp_policy/qwesd@2.0.policy': blob_fixup()
         .add_line_if_missing('pipe2: 1'),
     'vendor/etc/public.libraries.txt': blob_fixup()
-        .regex_replace('libqti-perfd-client.so\n', '')
         .regex_replace(
-            r'(?:libiqi_bridge|libportrait_repair_qnn|libarcsoft_turbo_hdr_raw|libarcsoft_turbo_hdr_raw_portrait|libarcsoft_turbo_fusion_raw_super_night|libarcsoft_turbo_fusion_raw_portrait_super_night|libarcsoft_tf_sr|libarcsoft_turbo_motion_capture_raw|libarcsoft_stellartrack|libarcsoft_tf_portrait_distortion_correction|libhyperzoom\.arcsoft|libarcsoft_dualcam_refocus_image|libarcsoft_dualcam_refocus_preview|libarcsoft_dualcam_refocus_image_8845|libarcsoft_dualcam_refocus_preview_8845|libenginepostproc\.moto)\.so\n',
+            r'(?:libiqi_bridge|libportrait_repair_qnn|libarcsoft_turbo_hdr_raw|libarcsoft_turbo_hdr_raw_portrait|libarcsoft_turbo_fusion_raw_super_night|libarcsoft_turbo_fusion_raw_portrait_super_night|libarcsoft_tf_sr|libarcsoft_turbo_motion_capture_raw|libarcsoft_stellartrack|libarcsoft_tf_portrait_distortion_correction|libhyperzoom\.arcsoft|libarcsoft_dualcam_refocus_image|libarcsoft_dualcam_refocus_preview|libarcsoft_dualcam_refocus_image_8845|libarcsoft_dualcam_refocus_preview_8845)\.so\n',
             '',
         ),
+    'vendor/lib64/libpostprocclient.moto.so': blob_fixup()
+        .replace_needed('vendor.qti.hardware.camera.offlinecamera-V2-ndk.so', 'vendor.qti.hardware.camera.offlinecamera-V3-ndk.so')
+        .replace_needed('android.hardware.camera.device-V2-ndk.so', 'android.hardware.camera.device-V3-ndk.so')
+        .replace_needed('android.hardware.camera.metadata-V2-ndk.so', 'android.hardware.camera.metadata-V3-ndk.so')
+        .replace_needed('android.hardware.graphics.common-V6-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
     # Android 17 has no cgroup v1 cpuset; use a task profile instead.
     (
         'vendor/etc/init/vendor.qti.media.c2@1.0-service.rc',

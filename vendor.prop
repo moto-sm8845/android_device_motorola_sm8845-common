@@ -150,7 +150,9 @@ ro.vendor.qti.va_aosp.support=1
 
 # Camera
 camera.disable_zsl_mode=1
-persist.vendor.camera.privapp.list=com.motorola.camera3
+persist.vendor.camera.privapp.list=com.motorola.camera5
+ro.camera.disableHeicUltraHDR=true
+ro.camerax.extensions.enabled=true
 
 # Dalvik
 dalvik.vm.dex2oat64.enabled=true
