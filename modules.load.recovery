@@ -12,7 +12,6 @@ camcc-alor.ko
 camcc-canoe.ko
 camcc-chora.ko
 cdsprm.ko
-cfg80211.ko
 charger-ulog-glink.ko
 clk-dummy.ko
 clk-qcom.ko
@@ -107,12 +106,10 @@ leds-qcom-flash.ko
 leds-qcom-lpg.ko
 leds-qpnp-vibrator-ldo.ko
 ledtrig-pattern.ko
-libarc4.ko
 llcc-qcom.ko
 llcc_heuristics.ko
 lmh_stats.ko
 lt9611uxc.ko
-mac80211.ko
 mdt_loader.ko
 mem-hooks.ko
 mem-offline.ko
@@ -278,7 +275,6 @@ reboot-mode.ko
 redriver.ko
 repeater-qti-pmic-eusb2.ko
 repeater.ko
-rfkill.ko
 rpmh-regulator.ko
 rproc_qcom_common.ko
 rtc-pm8xxx.ko
