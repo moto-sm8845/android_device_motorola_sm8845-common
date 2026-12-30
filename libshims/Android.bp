@@ -1,0 +1,13 @@
+//
+// SPDX-FileCopyrightText: The LineageOS Project
+// SPDX-License-Identifier: Apache-2.0
+//
+
+cc_library_shared {
+    name: "libshim_sensors",
+    srcs: ["libshim_sensors.cpp"],
+    shared_libs: [
+        "libsensorndkbridge",
+    ],
+    vendor: true,
+}

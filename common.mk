@@ -118,7 +118,6 @@ PRODUCT_PACKAGES += \
     qtiaudiohalvendorextn \
     sva_plugin
 
-$(call soong_config_set_bool,qtiaudio,no_bt_not_ready_rework,true)
 $(call soong_config_set,qtiaudio,pal_spkr_protection_path,/mnt/vendor/persist/factory/audio/audio.cal)
 
 AUDIO_HAL_DIR := hardware/qcom-caf/sm8850/audio/primary-hal
@@ -397,6 +396,7 @@ PRODUCT_PACKAGES += \
 # Sensors
 PRODUCT_PACKAGES += \
     android.hardware.sensors-service.multihal \
+    libshim_sensors \
     sensors.dynamic_sensor_hal \
     sensors.moto_ext
 
@@ -483,6 +483,7 @@ PRODUCT_COPY_FILES += \
 
 # VINTF
 DEVICE_FRAMEWORK_COMPATIBILITY_MATRIX_FILE := \
+    $(LOCAL_PATH)/vintf/device_framework_matrix.xml \
     hardware/motorola/vintf/device_framework_matrix.xml \
     hardware/qcom-caf/common/vendor_framework_compatibility_matrix.xml
 DEVICE_MATRIX_FILE := hardware/qcom-caf/common/compatibility_matrix_aidl.xml
