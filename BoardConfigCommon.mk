@@ -52,12 +52,6 @@ BOARD_MKBOOTIMG_INIT_ARGS += --header_version $(BOARD_INIT_BOOT_HEADER_VERSION)
 # DTB / DTBO
 BOARD_INCLUDE_DTB_IN_BOOTIMG := true
 BOARD_KERNEL_SEPARATED_DTBO := true
-BOARD_USES_QCOM_MERGE_DTBS_SCRIPT := true
-TARGET_MERGE_DTBS_WILDCARD ?= *base
-# kernel.mk defaults TARGET_MERGE_DTBOS_WILDCARD to *, which would pack every
-# overlay in the dist. merge_dtbs.py folds the techpack overlays into the base
-# dtb, so the dtbo image only needs the board overlays; each device sets its
-# own wildcard (vantage, avr).
 
 # Filesystem
 TARGET_FS_CONFIG_GEN := $(COMMON_PATH)/config.fs
