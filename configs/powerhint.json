@@ -165,22 +165,22 @@
     },
     {
       "Name": "GPUMaxFreq",
-      "Path": "/sys/class/kgsl/kgsl-3d0/max_clock_mhz",
+      "Path": "/sys/class/kgsl/kgsl-3d0/max_pwrlevel",
       "Values": [
-        "1300",
-        "1150",
-        "975"
+        "0",
+        "2",
+        "4"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
     },
     {
       "Name": "GPUMinFreq",
-      "Path": "/sys/class/kgsl/kgsl-3d0/min_clock_mhz",
+      "Path": "/sys/class/kgsl/kgsl-3d0/min_pwrlevel",
       "Values": [
-        "975",
-        "660",
-        "195"
+        "4",
+        "10",
+        "16"
       ],
       "ResetOnInit": true
     },
@@ -336,7 +336,7 @@
       "PowerHint": "SUSTAINED_PERFORMANCE",
       "Node": "GPUMaxFreq",
       "Duration": 0,
-      "Value": "975"
+      "Value": "4"
     },
     {
       "PowerHint": "INTERACTION",
@@ -588,7 +588,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "660"
+      "Value": "10"
     },
     {
       "PowerHint": "Flipendo",
@@ -606,7 +606,7 @@
       "PowerHint": "Flipendo",
       "Node": "GPUMaxFreq",
       "Duration": 0,
-      "Value": "975"
+      "Value": "4"
     }
   ]
 }
