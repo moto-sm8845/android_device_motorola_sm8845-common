@@ -165,40 +165,22 @@
     },
     {
       "Name": "GPUMaxFreq",
-      "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/max_freq",
+      "Path": "/sys/class/kgsl/kgsl-3d0/max_clock_mhz",
       "Values": [
-        "1300000000",
-        "1150000000",
-        "975000000"
+        "1300",
+        "1150",
+        "975"
       ],
       "DefaultIndex": 0,
       "ResetOnInit": true
     },
     {
       "Name": "GPUMinFreq",
-      "Path": "/sys/class/kgsl/kgsl-3d0/devfreq/min_freq",
+      "Path": "/sys/class/kgsl/kgsl-3d0/min_clock_mhz",
       "Values": [
-        "975000000",
-        "660000000",
-        "195000000"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "GPUForceRailOn",
-      "Path": "/sys/class/kgsl/kgsl-3d0/force_rail_on",
-      "Values": [
-        "1",
-        "0"
-      ],
-      "ResetOnInit": true
-    },
-    {
-      "Name": "GPUForceClkOn",
-      "Path": "/sys/class/kgsl/kgsl-3d0/force_clk_on",
-      "Values": [
-        "1",
-        "0"
+        "975",
+        "660",
+        "195"
       ],
       "ResetOnInit": true
     },
@@ -354,7 +336,7 @@
       "PowerHint": "SUSTAINED_PERFORMANCE",
       "Node": "GPUMaxFreq",
       "Duration": 0,
-      "Value": "975000000"
+      "Value": "975"
     },
     {
       "PowerHint": "INTERACTION",
@@ -592,18 +574,6 @@
     },
     {
       "PowerHint": "LAUNCH",
-      "Node": "GPUForceClkOn",
-      "Duration": 3000,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "LAUNCH",
-      "Node": "GPUForceRailOn",
-      "Duration": 3000,
-      "Value": "1"
-    },
-    {
-      "PowerHint": "LAUNCH",
       "Node": "GPUIdleTimer",
       "Duration": 3000,
       "Value": "10000"
@@ -618,7 +588,7 @@
       "PowerHint": "EXPENSIVE_RENDERING",
       "Node": "GPUMinFreq",
       "Duration": 0,
-      "Value": "660000000"
+      "Value": "660"
     },
     {
       "PowerHint": "Flipendo",
@@ -636,7 +606,7 @@
       "PowerHint": "Flipendo",
       "Node": "GPUMaxFreq",
       "Duration": 0,
-      "Value": "975000000"
+      "Value": "975"
     }
   ]
 }
