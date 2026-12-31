@@ -40,7 +40,8 @@ vendor.audio.flac.sw.decoder.24bit=true
 vendor.audio.hal.aidl.enabled=true
 vendor.audio.hal.boot.timeout.ms=20000
 vendor.audio.hal.output.suspend.supported=true
-vendor.audio.hdr.spf.record.enable=true
+vendor.audio.hdr.record.enable=false
+vendor.audio.hdr.spf.record.enable=false
 vendor.audio.hw.aac.encoder=false
 vendor.audio.offload.buffer.size.kb=32
 vendor.audio.offload.gapless.enabled=true
@@ -244,7 +245,9 @@ ro.hardware.keystore_desede=true
 debug.c2.use_dmabufheaps=1
 debug.stagefright.c2inputsurface=-1
 media.c2.hal.selection=aidl
-media.settings.xml=/vendor/etc/media_profiles_vendor.xml
+ro.media.xml_variant.codecs=_canoe_sku3
+ro.media.xml_variant.codecs_performance=_canoe_sku3
+ro.media.xml_variant.profiles=_canoe_sku3
 vendor.media.omx=0
 
 # Perf

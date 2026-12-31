@@ -4,6 +4,8 @@
 # SPDX-License-Identifier: Apache-2.0
 #
 
+import re
+
 from extract_utils.fixups_blob import (
     blob_fixup,
     blob_fixups_user_type,
@@ -31,6 +33,32 @@ namespace_imports = [
 
 def lib_fixup_vendor_suffix(lib: str, partition: str, *args, **kwargs):
     return f'{lib}_{partition}' if partition == 'vendor' else None
+
+
+def blob_fixup_media_profiles_sku3(ctx, file, file_path: str, *args, **kwargs):
+    with open(file_path, 'r', encoding='utf-8') as f:
+        text = f.read()
+    if 'cameraId="4"' in text:
+        return
+    text = text.replace(
+        '<!ATTLIST EncoderProfile cameraId (0|1|2) #REQUIRED>',
+        '<!ATTLIST EncoderProfile cameraId (0|1|2|3|4|5) #REQUIRED>',
+    )
+    m = re.search(
+        r'(    <CamcorderProfiles cameraId="2">.*?</CamcorderProfiles>)',
+        text,
+        re.S,
+    )
+    if not m:
+        raise ValueError(f'cameraId="2" block not found in {file_path}')
+    cam2 = m.group(1)
+    extra = ''.join(
+        '\n\n' + cam2.replace('cameraId="2"', f'cameraId="{cid}"', 1)
+        for cid in (3, 4, 5)
+    )
+    text = text[:m.end()] + extra + text[m.end():]
+    with open(file_path, 'w', encoding='utf-8') as f:
+        f.write(text)
 
 
 lib_fixups: lib_fixups_user_type = {
@@ -110,6 +138,11 @@ blob_fixups: blob_fixups_user_type = {
         .add_line_if_missing('sensors.moto_ext.so'),
     'vendor/etc/seccomp_policy/qwesd@2.0.policy': blob_fixup()
         .add_line_if_missing('pipe2: 1'),
+    # SM8845 devices expose 6 camera IDs (0..5, with logical multi-camera on 4);
+    # stock media_profiles_canoe_sku3.xml stops at cameraId="2", causing
+    # MotCamera5 VideoMode to fail CamcorderProfile lookup and crash.
+    'vendor/etc/media_profiles_canoe_sku3.xml': blob_fixup()
+        .call(blob_fixup_media_profiles_sku3),
     'vendor/etc/public.libraries.txt': blob_fixup()
         .regex_replace(
             r'(?:libiqi_bridge|libportrait_repair_qnn|libarcsoft_turbo_hdr_raw|libarcsoft_turbo_hdr_raw_portrait|libarcsoft_turbo_fusion_raw_super_night|libarcsoft_turbo_fusion_raw_portrait_super_night|libarcsoft_tf_sr|libarcsoft_turbo_motion_capture_raw|libarcsoft_stellartrack|libarcsoft_tf_portrait_distortion_correction|libhyperzoom\.arcsoft|libarcsoft_dualcam_refocus_image|libarcsoft_dualcam_refocus_preview|libarcsoft_dualcam_refocus_image_8845|libarcsoft_dualcam_refocus_preview_8845)\.so\n',
