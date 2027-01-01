@@ -1,0 +1,12 @@
+#
+# SPDX-FileCopyrightText: The Linux Foundation
+# SPDX-FileCopyrightText: The LineageOS Project
+# SPDX-License-Identifier: BSD-3-Clause
+#
+
+key 115   VOLUME_UP
+key 114   VOLUME_DOWN
+key 102   HOME
+key 217   ASSIST
+key 528   FOCUS
+key 766   CAMERA
