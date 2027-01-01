@@ -153,6 +153,7 @@ vendor/lib64/libbt-hidlclient.so
 
 # CACert
 vendor/app/CACertService/CACertService.apk
+vendor/etc/sysconfig/cacert-oem-defined-uids.xml
 vendor/etc/vintf/manifest/cacert-saidl.xml
 vendor/lib64/libcacertclient.so
 vendor/lib64/libjnihelper.so
